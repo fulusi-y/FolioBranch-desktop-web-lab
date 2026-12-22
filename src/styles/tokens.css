@@ -1,0 +1,57 @@
+/* Invariant tokens shared by every appearance pack.
+   Color, type, shape, elevation, and density values live under
+   src/appearance/tokens/. Keep this file for values that must not vary. */
+
+:root {
+  --font-ui: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono", monospace;
+  --font-display: "Newsreader", "Noto Serif SC", "Songti SC", "SimSun", "STSong", Georgia, serif;
+
+  /* Backwards-compatible aliases used by the current workbench. */
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-display);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.03);
+  --shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 20px 48px -24px rgb(0 0 0 / 0.18);
+  /* A lifted document sheet: crisp edge + long soft falloff. */
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.04), 0 20px 48px -24px rgb(0 0 0 / 0.18);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+
+  --z-base: 0;
+  --z-sticky: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+  /* Fixed dark code surfaces (MCP snippets, diff previews). Each official
+     color pack overrides them with its own dark neutral so embedded code does
+     not introduce a second hue family. */
+  --color-code-bg: #151311;
+  --color-code-border: #2e2b27;
+  --color-code-text: #e5e2df;
+  --color-code-muted: #a8a49e;
+  --color-code-accent: #a2c5a8;
+
+
+  /* Legacy semantic aliases. Components that still use --gk-* will follow
+     the active app theme and color mode automatically. */
+  --gk-bg: var(--color-bg);
+  --gk-surface: var(--color-surface);
+  --gk-surface-subtle: var(--color-surface-subtle);
+  --gk-border: var(--color-border);
+  --gk-border-strong: var(--color-border-strong);
+  --gk-fg: var(--color-text);
+  --gk-muted: var(--color-text-muted);
+  --gk-faint: var(--color-text-faint);
+}

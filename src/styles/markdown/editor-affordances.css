@@ -1,0 +1,61 @@
+/* ProseMirror WYSIWYG editor affordances */
+.gk-markdown .ProseMirror {
+  outline: none;
+  min-height: inherit;
+}
+
+/* Bridge the visual gap between the drag handle and the block so moving the
+   pointer onto the handle never triggers the editor's mouseleave hide rule. */
+.folio-block-drag-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 0.5rem;
+}
+
+.gk-markdown .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--md-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.gk-markdown .ProseMirror .selectedCell:after {
+  z-index: 2;
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--md-accent) 12%, transparent);
+  pointer-events: none;
+}
+
+.gk-markdown .ProseMirror td,
+.gk-markdown .ProseMirror th {
+  position: relative;
+}
+
+/* Inline @document bi-directional reference links (WYSIWYG & Preview parity) */
+.gk-markdown a[href^="#gitkeep-note:"] {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05em 0.42em;
+  margin: 0 0.08em;
+  border-radius: var(--md-radius);
+  background-color: color-mix(in srgb, var(--md-accent) 9%, transparent);
+  color: var(--md-accent-strong);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.gk-markdown a[href^="#gitkeep-note:"]:hover {
+  background-color: color-mix(in srgb, var(--md-accent) 16%, transparent);
+  text-decoration: none;
+}

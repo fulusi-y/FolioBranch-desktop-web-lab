@@ -1,0 +1,243 @@
+.gk-markdown .md-toc {
+  margin: 1.6em 0;
+  padding: 0.9em 1.1em;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-surface-subtle);
+}
+
+.gk-markdown .md-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.gk-markdown .md-toc-title {
+  color: var(--md-heading);
+  font-size: 0.9em;
+  font-weight: 650;
+}
+
+.gk-markdown .md-toc-list {
+  margin: 0.55em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gk-markdown .md-toc-list li {
+  margin: 0.2em 0;
+}
+
+.gk-markdown .md-toc-list a,
+.gk-markdown .md-toc-list button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--md-muted);
+  font: inherit;
+  font-size: 0.86em;
+  line-height: 1.55;
+  text-align: left;
+  text-decoration: none;
+}
+
+.gk-markdown .md-toc-list a:hover,
+.gk-markdown .md-toc-list button:hover {
+  color: var(--md-accent-strong);
+}
+
+.gk-markdown .md-toc-empty {
+  margin-top: 0.55em;
+  color: var(--md-faint);
+  font-size: 0.82em;
+}
+
+.gk-markdown .md-pullquote {
+  position: relative;
+  max-width: 38em;
+  margin: 2em auto;
+  padding: 1.2em 1.5em;
+  border-top: 1px solid var(--md-border);
+  border-bottom: 1px solid var(--md-border);
+  text-align: center;
+}
+
+.gk-markdown .md-pullquote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-heading);
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.32em;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.gk-markdown .md-pullquote blockquote p {
+  margin: 0;
+}
+
+.gk-markdown .md-pullquote figcaption {
+  margin-top: 0.8em;
+  color: var(--md-muted);
+  font-size: 0.82em;
+}
+
+.gk-markdown .md-pullquote-inspector {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gk-markdown .md-summary {
+  margin: 1.6em 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--md-border);
+  border-left: 3px solid var(--md-accent);
+  border-radius: var(--md-radius);
+  background: color-mix(in srgb, var(--md-accent) 5%, var(--md-surface-subtle));
+}
+
+.gk-markdown .md-summary-head {
+  position: relative;
+  padding-right: 2rem;
+}
+
+.gk-markdown .md-summary-title {
+  color: var(--md-heading);
+  font-size: 0.96em;
+  font-weight: 650;
+}
+
+.gk-markdown .md-summary-body > :first-child {
+  margin-top: 0.55em;
+}
+
+.gk-markdown .md-summary-body > :last-child {
+  margin-bottom: 0;
+}
+
+.gk-markdown .md-summary-inspector {
+  position: absolute;
+  right: 0;
+  top: -0.2em;
+}
+
+.gk-markdown .md-stats {
+  margin: 1.8em 0;
+}
+
+.gk-markdown .md-stats-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--md-border);
+  color: var(--md-muted);
+  font-size: 0.86em;
+}
+
+.gk-markdown .md-stats-title {
+  font-weight: 600;
+}
+
+.gk-markdown .md-stats-inspector {
+  margin-left: auto;
+}
+
+.gk-markdown .md-stats-body ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gk-markdown .md-stats-body li {
+  padding: 0.8em 0.95em;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-surface-subtle);
+}
+
+.gk-markdown .md-stats-body li p {
+  margin: 0;
+  color: var(--md-muted);
+  font-size: 0.84em;
+}
+
+.gk-markdown .md-stats-body li strong {
+  display: block;
+  margin-bottom: 0.12em;
+  color: var(--md-accent-strong);
+  font-size: 1.55em;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.gk-markdown .md-steps {
+  margin: 1.8em 0;
+}
+
+.gk-markdown .md-steps-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--md-border);
+  color: var(--md-muted);
+  font-size: 0.86em;
+}
+
+.gk-markdown .md-steps-title {
+  font-weight: 600;
+}
+
+.gk-markdown .md-steps-inspector {
+  margin-left: auto;
+}
+
+.gk-markdown .md-steps-body ol {
+  counter-reset: md-step;
+  display: grid;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gk-markdown .md-steps-body li {
+  position: relative;
+  padding: 0.72em 0.95em 0.72em 2.8em;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-surface-subtle);
+}
+
+.gk-markdown .md-steps-body li::before {
+  position: absolute;
+  left: 0.75em;
+  top: 0.7em;
+  display: flex;
+  width: 1.45em;
+  height: 1.45em;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--md-accent);
+  color: var(--color-on-accent);
+  content: counter(md-step);
+  font-size: 0.72em;
+  font-weight: 700;
+  counter-increment: md-step;
+}
+
+.gk-markdown .md-steps-body li > p {
+  margin: 0;
+}

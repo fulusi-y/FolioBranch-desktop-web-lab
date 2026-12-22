@@ -1,0 +1,409 @@
+/* Markdown content contract.
+ *
+ * This file owns structure and fallback skin for `.gk-markdown`. Theme CSS
+ * (src/registries/mdThemes.ts) is injected later and may override colors,
+ * typography and spacing, but it must not need to re-implement layout for
+ * tables, media, task lists or code blocks.
+ *
+ * The stable units are semantic elements plus a small set of `md-*` wrappers:
+ *   .md-table-wrap / .tableWrapper  table scroll container
+ *   .md-code-block                  preview code block container
+ *   .md-code-lang                   code block language label
+ *   .md-figure / .md-caption        image / media figure
+ *   .md-embed                       audio / video / iframe embed
+ *   .md-callout                     admonition container
+ */
+
+.gk-markdown {
+  --md-text: var(--color-text);
+  --md-heading: var(--color-text);
+  --md-muted: var(--color-text-muted);
+  --md-faint: var(--color-text-faint);
+  --md-accent: var(--color-accent);
+  --md-accent-strong: var(--color-accent-strong);
+  --md-surface: var(--color-surface);
+  --md-surface-subtle: var(--color-surface-subtle);
+  --md-border: var(--color-border);
+  --md-border-strong: var(--color-border-strong);
+  --md-code-bg: var(--color-surface-subtle);
+  --md-code-text: var(--color-text);
+  --md-code-block-bg: var(--color-surface);
+  --md-code-block-border: var(--color-border);
+  --md-quote-bg: color-mix(in srgb, var(--color-surface-subtle) 60%, transparent);
+  --md-quote-border: var(--color-border-strong);
+  --md-table-header-bg: var(--color-surface-subtle);
+  --md-table-stripe-bg: color-mix(in srgb, var(--color-surface-subtle) 55%, transparent);
+  --md-mark-bg: color-mix(in srgb, var(--color-highlight) 18%, transparent);
+  --md-mark-text: var(--color-text);
+  --md-kbd-bg: var(--color-surface-subtle);
+  --md-kbd-border: var(--color-border-strong);
+  --md-info: var(--color-info);
+  --md-info-soft: color-mix(in srgb, var(--color-info) 8%, var(--md-surface));
+  --md-warning: var(--color-highlight);
+  --md-warning-soft: color-mix(in srgb, var(--color-highlight) 8%, var(--md-surface));
+  --md-danger: var(--color-danger);
+  --md-danger-soft: color-mix(in srgb, var(--color-danger) 7%, var(--md-surface));
+  --md-success: var(--md-accent);
+  --md-success-soft: color-mix(in srgb, var(--md-accent) 7%, var(--md-surface));
+  --md-radius: 8px;
+  --md-radius-sm: 4px;
+  --md-block-gap: 1em;
+  --md-bleed-inline: 1.5rem;
+
+  color: var(--md-text);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  counter-reset: md-figure;
+}
+
+@media (min-width: 640px) {
+  .gk-markdown {
+    --md-bleed-inline: 2.5rem;
+  }
+}
+
+/* The note editor renders a real sheet around the manuscript. Typora-style
+   themes may style typography inside it, but must not paint a second page
+   background, border, radius, shadow or padding. Those page-shell rules are
+   kept for standalone previews and exports. */
+.editor-sheet .gk-markdown {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* When the sheet carries the document title, content H1s are sections, not a
+   second page title. Standalone previews and exports keep the theme H1. */
+.editor-sheet.editor-sheet--titled .gk-markdown h1 {
+  margin: 1.5em 0 0.6em;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 1.6rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Compact is used by memo capture and the memo editor. The doubled class is
+   intentional: built-in Markdown themes are injected later with selectors such
+   as `.gk-markdown.paper` (same specificity), so a single `.gk-markdown.gk-markdown-compact`
+   loses its font-size / line-height / spacing overrides at runtime. */
+.gk-markdown.gk-markdown-compact.gk-markdown-compact {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact h1 {
+  font-size: 1.3rem;
+  margin: 0.35em 0 0.25em;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact h2 {
+  font-size: 1.14rem;
+  margin: 0.35em 0 0.2em;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact h3 {
+  font-size: 1.04rem;
+  margin: 0.3em 0 0.15em;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact h4,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact h5,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact h6 {
+  font-size: 1rem;
+  margin: 0.3em 0 0.15em;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact ul,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact ol {
+  margin: 0.3em 0;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact blockquote,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact pre,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact .md-code-block,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact .tableWrapper,
+.gk-markdown.gk-markdown-compact.gk-markdown-compact .md-table-wrap {
+  margin: 0.5em 0;
+}
+
+.gk-markdown p {
+  margin: 0.65em 0;
+}
+
+.gk-markdown.gk-markdown-compact.gk-markdown-compact p {
+  margin: 0.32em 0;
+}
+
+.gk-markdown p:first-child,
+.gk-markdown h1:first-child,
+.gk-markdown h2:first-child,
+.gk-markdown h3:first-child,
+.gk-markdown h4:first-child,
+.gk-markdown h5:first-child,
+.gk-markdown h6:first-child,
+.gk-markdown blockquote:first-child,
+.gk-markdown pre:first-child,
+.gk-markdown .md-code-block:first-child,
+.gk-markdown .tableWrapper:first-child,
+.gk-markdown .md-table-wrap:first-child {
+  margin-top: 0;
+}
+
+.gk-markdown p:last-child,
+.gk-markdown blockquote:last-child,
+.gk-markdown pre:last-child,
+.gk-markdown .md-code-block:last-child,
+.gk-markdown .tableWrapper:last-child,
+.gk-markdown .md-table-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.gk-markdown .md-document-header {
+  margin-bottom: 1.8em;
+  padding-bottom: 1.1em;
+  border-bottom: 1px solid var(--md-border);
+}
+
+.gk-markdown .md-document-eyebrow {
+  margin-bottom: 0.55em;
+  color: var(--md-accent-strong);
+  font-size: 0.7em;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gk-markdown .md-document-title {
+  margin: 0 0 0.35em;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.9em, 4vw, 2.6em);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.gk-markdown .md-document-lead {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--md-muted);
+  font-size: 1.05em;
+  line-height: 1.65;
+}
+
+.gk-markdown .md-document-meta {
+  margin-top: 0.8em;
+  color: var(--md-faint);
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+}
+
+.gk-markdown h1,
+.gk-markdown h2,
+.gk-markdown h3,
+.gk-markdown h4,
+.gk-markdown h5,
+.gk-markdown h6 {
+  color: var(--md-heading);
+  line-height: 1.3;
+}
+
+.gk-markdown h4 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 1.15em 0 0.4em;
+}
+
+.gk-markdown h5 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 1em 0 0.35em;
+}
+
+.gk-markdown h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0.9em 0 0.3em;
+  color: var(--md-muted);
+}
+
+.gk-markdown strong {
+  font-weight: 650;
+}
+
+.gk-markdown del,
+.gk-markdown s {
+  color: var(--md-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.gk-markdown mark {
+  padding: 0.06em 0.24em;
+  border-radius: var(--md-radius-sm);
+  background: var(--md-mark-bg);
+  color: var(--md-mark-text);
+}
+
+.gk-markdown kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0.08em 0.35em;
+  border: 1px solid var(--md-kbd-border);
+  border-bottom-width: 2px;
+  border-radius: var(--md-radius-sm);
+  background: var(--md-kbd-bg);
+  color: var(--md-text);
+  font-family: var(--md-font-mono, var(--font-mono));
+  font-size: 0.82em;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gk-markdown sub,
+.gk-markdown sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.gk-markdown a {
+  color: var(--md-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--md-accent) 35%, transparent);
+}
+
+.gk-markdown a:hover {
+  text-decoration-color: currentColor;
+}
+
+.gk-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 0.65em 0;
+}
+
+.gk-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 0.65em 0;
+}
+
+.gk-markdown li {
+  margin: 0.25em 0;
+}
+
+.gk-markdown li::marker {
+  color: var(--md-muted);
+}
+
+.gk-markdown li > p {
+  margin: 0.15em 0;
+}
+
+.gk-markdown li > ul,
+.gk-markdown li > ol {
+  margin: 0.2em 0;
+}
+
+.gk-markdown blockquote {
+  margin: var(--md-block-gap) 0;
+  padding: 0.35rem 1rem;
+  border-left: 3px solid var(--md-quote-border);
+  border-radius: 0 var(--md-radius-sm) var(--md-radius-sm) 0;
+  background: var(--md-quote-bg);
+  color: var(--md-muted);
+}
+
+.gk-markdown blockquote > :first-child {
+  margin-top: 0;
+}
+
+.gk-markdown blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.gk-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--md-border);
+  margin: 1.6em 0;
+}
+
+.gk-markdown pre {
+  overflow-x: auto;
+  margin: var(--md-block-gap) 0;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--md-code-block-border);
+  border-radius: var(--md-radius);
+  background: var(--md-code-block-bg);
+  font-family: var(--md-font-mono, var(--font-mono));
+  font-size: 0.86rem;
+  line-height: 1.62;
+}
+
+.gk-markdown code {
+  font-family: var(--md-font-mono, var(--font-mono));
+}
+
+.gk-markdown :not(pre) > code {
+  padding: 0.14em 0.38em;
+  border-radius: var(--md-radius-sm);
+  background: var(--md-code-bg);
+  color: var(--md-code-text);
+  font-size: 0.87em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.gk-markdown pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.gk-markdown .md-code-block {
+  margin: var(--md-block-gap) 0;
+  overflow: hidden;
+  border: 1px solid var(--md-code-block-border);
+  border-radius: var(--md-radius);
+  background: var(--md-code-block-bg);
+}
+
+.gk-markdown .md-code-block > pre,
+.gk-markdown .md-code-block pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.gk-markdown .md-code-lang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.28rem 0.85rem;
+  border-bottom: 1px solid var(--md-code-block-border);
+  background: var(--md-surface-subtle);
+  color: var(--md-muted);
+  font-family: var(--md-font-mono, var(--font-mono));
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.gk-markdown .md-code-block > div[style],
+.gk-markdown .md-code-block code {
+  background: transparent !important;
+}

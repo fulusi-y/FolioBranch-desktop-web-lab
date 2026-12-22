@@ -1,0 +1,47 @@
+[
+  {
+    "query": "Use Interface Craft in audit mode to review why our settings page and top bar still feel cheap and cobbled together. Do not edit code yet.",
+    "should_trigger": true,
+    "rationale": "Explicit read-only audit request diagnosing cheapness, border clutter, and shell issues."
+  },
+  {
+    "query": "这个设置页到处是白底框、重复提示和灰色禁用按钮，顶栏还有多余的小药丸，帮我重构得更克制专业一点。",
+    "should_trigger": true,
+    "rationale": "Typical anti-cheapness UI improvement request for a Workbench surface."
+  },
+  {
+    "query": "Design a clean first-run dashboard and onboarding flow for our SaaS product, including loading, empty, and error states.",
+    "should_trigger": true,
+    "rationale": "Greenfield UI/UX design and state planning task."
+  },
+  {
+    "query": "我们浏览器扩展 Popup 和官网定价页风格太乱了，帮我统一规划 tokens 角色和交互状态，不要用渐变和毛玻璃掩盖问题。",
+    "should_trigger": true,
+    "rationale": "Cross-surface utility and portal design-system alignment request."
+  },
+  {
+    "query": "Verify the redesigned checkout page across desktop and mobile widths, keyboard navigation, and dark mode.",
+    "should_trigger": true,
+    "rationale": "Post-implementation UI verification request."
+  },
+  {
+    "query": "把后端接口的错误码从 500 改成 422，并补充集成测试。",
+    "should_trigger": false,
+    "rationale": "Backend API change unrelated to UI design, audit, or verification."
+  },
+  {
+    "query": "帮我给按钮加上彩虹流光边框和常驻粒子特效，越炫酷越好。",
+    "should_trigger": false,
+    "rationale": "Explicitly asks for flashy decorative loops contrary to Interface Craft rules."
+  },
+  {
+    "query": "生成一张用于品牌宣传页的抽象艺术插画海报。",
+    "should_trigger": false,
+    "rationale": "Standalone illustration task rather than product interface design or refactoring."
+  },
+  {
+    "query": "把文案里的「待处理」批量替换成「排队中」并更新单元测试。",
+    "should_trigger": false,
+    "rationale": "Isolated single-word copy replacement without layout or UX scope."
+  }
+]

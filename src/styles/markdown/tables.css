@@ -1,0 +1,116 @@
+.gk-markdown .md-table-wrap,
+.gk-markdown .tableWrapper {
+  margin: var(--md-block-gap) 0;
+  overflow-x: auto;
+  border-radius: var(--md-radius);
+}
+
+.gk-markdown .md-table-wrap > table,
+.gk-markdown .tableWrapper > table {
+  margin: 0;
+}
+
+.gk-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.1em 0;
+  font-size: 0.92em;
+  table-layout: auto;
+}
+
+.gk-markdown th,
+.gk-markdown td {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--md-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.gk-markdown th {
+  background: var(--md-table-header-bg);
+  font-weight: 600;
+}
+
+.gk-markdown tbody tr:nth-child(even) {
+  background: var(--md-table-stripe-bg);
+}
+
+.gk-markdown th[align="center"],
+.gk-markdown td[align="center"] {
+  text-align: center;
+}
+
+.gk-markdown th[align="right"],
+.gk-markdown td[align="right"] {
+  text-align: right;
+}
+
+.gk-markdown ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.gk-markdown li.task-list-item {
+  position: relative;
+  display: block;
+  padding-left: 1.5rem;
+  word-break: break-word;
+}
+
+.gk-markdown li.task-list-item > input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  margin: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  accent-color: var(--md-accent);
+  cursor: pointer;
+}
+
+.gk-markdown li.task-list-item:has(> input[type="checkbox"]:checked) {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+.gk-markdown ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.45em 0;
+}
+
+.gk-markdown ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.3rem 0;
+}
+
+.gk-markdown ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.28rem;
+  user-select: none;
+}
+
+.gk-markdown ul[data-type="taskList"] li > label input[type="checkbox"] {
+  width: 0.95rem;
+  height: 0.95rem;
+  accent-color: var(--md-accent);
+  cursor: pointer;
+}
+
+.gk-markdown ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gk-markdown ul[data-type="taskList"] li > div > p {
+  margin: 0;
+}
+
+.gk-markdown ul[data-type="taskList"] li[data-checked="true"] > div {
+  opacity: 0.62;
+  text-decoration: line-through;
+}

@@ -1,0 +1,53 @@
+/* Elevation pack: card / panel material.
+   The sheet keeps its own role token and is intentionally allowed to differ
+   between the two golden presets during the migration. */
+
+[data-elevation="inset"] {
+  --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.72) inset;
+  --shadow-md: 0 18px 44px -36px rgb(25 27 24 / 0.42);
+  --shadow-lg: 0 28px 70px -48px rgb(25 27 24 / 0.55);
+  --shadow-sheet: 0 1px 2px rgb(25 27 24 / 0.05), 0 30px 68px -40px rgb(25 27 24 / 0.4);
+
+  --highlight-inset: 0 1px 0 rgb(255 255 255 / 0.72) inset;
+  --elevation-card: var(--highlight-inset);
+  --elevation-panel: var(--shadow-md);
+  --elevation-sheet: var(--shadow-sheet);
+}
+
+.dark [data-elevation="inset"],
+[data-elevation="inset"].dark {
+  --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.04) inset;
+  --shadow-md: 0 18px 44px -36px rgb(0 0 0 / 0.72);
+  --shadow-lg: 0 28px 70px -48px rgb(0 0 0 / 0.8);
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.35), 0 30px 70px -40px rgb(0 0 0 / 0.82);
+
+  --highlight-inset: 0 1px 0 rgb(255 255 255 / 0.04) inset;
+  --elevation-card: var(--highlight-inset);
+  --elevation-panel: var(--shadow-md);
+  --elevation-sheet: var(--shadow-sheet);
+}
+
+[data-elevation="drop"] {
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.03);
+  --shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 20px 48px -24px rgb(0 0 0 / 0.18);
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.04), 0 20px 48px -24px rgb(0 0 0 / 0.18);
+
+  --highlight-inset: none;
+  --elevation-card: 0 1px 2px rgb(0 0 0 / 0.03), 0 2px 6px -2px rgb(0 0 0 / 0.04);
+  --elevation-panel: var(--shadow-md);
+  --elevation-sheet: var(--shadow-sheet);
+}
+
+.dark [data-elevation="drop"],
+[data-elevation="drop"].dark {
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22);
+  --shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 20px 48px -24px rgb(0 0 0 / 0.65);
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 56px -28px rgb(0 0 0 / 0.68);
+
+  --highlight-inset: none;
+  --elevation-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 2px 6px -2px rgb(0 0 0 / 0.25);
+  --elevation-panel: var(--shadow-md);
+  --elevation-sheet: var(--shadow-sheet);
+}

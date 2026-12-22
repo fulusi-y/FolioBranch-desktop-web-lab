@@ -1,0 +1,153 @@
+/* -------------------------------------------------------------------------- */
+/* Pack-provided declarative content                                          */
+/* -------------------------------------------------------------------------- */
+
+.gk-markdown .md-kpi {
+  margin: var(--md-block-gap) 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+}
+
+.gk-markdown .md-kpi-label {
+  color: var(--md-muted);
+  font-size: 0.82em;
+}
+
+.gk-markdown .md-kpi-value {
+  margin-top: 0.15rem;
+  color: var(--md-text);
+  font-size: 1.9em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gk-markdown .md-kpi-trend {
+  margin-top: 0.2rem;
+  color: var(--md-success);
+  font-size: 0.8em;
+}
+
+.gk-markdown .md-chart {
+  margin: var(--md-block-gap) 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+}
+
+.gk-markdown .md-chart-heading {
+  margin-bottom: 0.6em;
+  color: var(--md-accent-strong);
+  font-size: 0.9em;
+  font-weight: 650;
+}
+
+.gk-markdown .md-chart-rows {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.gk-markdown .md-chart-row {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, 6rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.gk-markdown .md-chart-label {
+  overflow: hidden;
+  color: var(--md-muted);
+  font-size: 0.82em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gk-markdown .md-chart-track {
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--md-surface-subtle);
+}
+
+.gk-markdown .md-chart-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--md-accent);
+}
+
+.gk-markdown .md-chart-value {
+  color: var(--md-text);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gk-markdown .md-chart-empty {
+  color: var(--md-faint);
+  font-size: 0.82em;
+}
+
+.gk-markdown .md-timeline {
+  margin: var(--md-block-gap) 0;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--md-accent) 35%, transparent);
+}
+
+.gk-markdown .md-timeline-heading {
+  margin-bottom: 0.4em;
+  color: var(--md-accent-strong);
+  font-size: 0.9em;
+  font-weight: 650;
+}
+
+.gk-markdown .md-timeline-body > :first-child {
+  margin-top: 0;
+}
+
+.gk-markdown .md-timeline-body > :last-child {
+  margin-bottom: 0;
+}
+
+.gk-markdown .md-pack-directive {
+  margin: var(--md-block-gap) 0;
+  border: 1px dashed var(--md-border);
+  border-radius: var(--md-radius);
+  background: color-mix(in srgb, var(--md-surface) 92%, var(--md-accent));
+}
+
+.gk-markdown .md-pack-directive-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border-bottom: 1px dashed var(--md-border);
+  color: var(--md-muted);
+  font-size: 0.8em;
+}
+
+.gk-markdown .md-pack-directive-kind {
+  color: var(--md-accent-strong);
+  font-weight: 650;
+}
+
+.gk-markdown .md-pack-directive-primitive {
+  margin-left: auto;
+  color: var(--md-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.gk-markdown .md-pack-directive-body {
+  padding: 0.65rem 0.75rem;
+}
+
+.gk-markdown .md-pack-directive-body > :first-child {
+  margin-top: 0;
+}
+
+.gk-markdown .md-pack-directive-body > :last-child {
+  margin-bottom: 0;
+}

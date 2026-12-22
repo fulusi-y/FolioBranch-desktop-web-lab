@@ -1,0 +1,431 @@
+.gk-markdown img {
+  max-width: 100%;
+  max-height: 72vh;
+  height: auto;
+  margin: 0.85em 0;
+  border-radius: var(--md-radius-sm);
+  object-fit: contain;
+}
+
+.gk-markdown img.md-zoomable {
+  cursor: zoom-in;
+}
+
+.gk-markdown img.md-zoomable:focus-visible {
+  outline: 2px solid var(--md-accent);
+  outline-offset: 2px;
+}
+
+.gk-markdown img.ProseMirror-separator {
+  display: inline;
+  width: 0;
+  height: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.gk-markdown p > img:only-child {
+  display: block;
+  margin: 0.85em auto;
+}
+
+.gk-markdown .md-image-node {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+.gk-markdown .md-image-node.is-resizing {
+  user-select: none;
+}
+
+.gk-markdown .md-image-resize-handle {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--md-surface);
+  border-radius: 3px;
+  background: var(--md-accent);
+  box-shadow: 0 0 0 1px var(--md-accent);
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.gk-markdown .md-image-node:hover .md-image-resize-handle,
+.gk-markdown .md-image-node[data-md-selected='true'] .md-image-resize-handle,
+.gk-markdown .md-image-node.is-resizing .md-image-resize-handle {
+  opacity: 1;
+}
+
+.gk-markdown .md-image-toolbar {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--md-border);
+  border-radius: 8px;
+  background: var(--md-surface);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--md-text) 14%, transparent);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.gk-markdown .md-image-tool {
+  padding: 0.16em 0.46em;
+  border-radius: 5px;
+  color: var(--md-muted);
+  font-size: 0.72em;
+  line-height: 1.4;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.gk-markdown .md-image-tool:hover {
+  background: var(--md-surface-subtle);
+  color: var(--md-text);
+}
+
+.gk-markdown .md-image-size-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 0.1em 0.42em;
+  border-radius: 4px;
+  background: var(--md-surface);
+  color: var(--md-muted);
+  font-size: 0.72em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--md-text) 14%, transparent);
+  pointer-events: none;
+}
+
+/* Tiptap wraps inline node views in an extra span and adds zero-width
+   separators, so `:only-child` cannot detect a standalone image. The node
+   marks itself as block when its parent paragraph contains only the image. */
+.gk-markdown p > .react-renderer.node-image:has(> .md-image-node[data-md-block='true']) {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.85em auto;
+}
+
+.gk-markdown .md-image-node[data-md-block='true'] {
+  display: block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.gk-markdown .md-image-node > img {
+  display: block;
+  max-height: 58vh;
+  margin: 0;
+}
+
+/* Table images are references / thumbnails, not article figures. Keep the cell
+   compact and preserve the whole image instead of inflating the row. */
+.gk-markdown .md-image-node[data-md-role='thumbnail'] {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.gk-markdown .md-image-node[data-md-role='thumbnail'] > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 160px;
+  max-height: 80px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.gk-markdown td .react-renderer.node-image:has(> .md-image-node[data-md-role='thumbnail']),
+.gk-markdown th .react-renderer.node-image:has(> .md-image-node[data-md-role='thumbnail']) {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+.gk-markdown td p:has(> .react-renderer.node-image > .md-image-node[data-md-role='thumbnail']),
+.gk-markdown th p:has(> .react-renderer.node-image > .md-image-node[data-md-role='thumbnail']) {
+  margin: 0;
+}
+
+.gk-markdown .md-image-cell-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  margin-top: 4px;
+}
+
+.gk-markdown .md-image-alt-form {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gk-markdown .md-image-alt-input {
+  min-width: 0;
+  width: 150px;
+  max-width: 100%;
+  padding: 0.16em 0.45em;
+  border: 1px solid var(--md-border);
+  border-radius: 5px;
+  background: var(--md-surface);
+  color: var(--md-text);
+  font-size: 0.72em;
+  line-height: 1.4;
+}
+
+.gk-markdown .md-image-alt-input:focus {
+  outline: none;
+  border-color: var(--md-accent);
+}
+
+.gk-markdown .md-image-caption {
+  display: block;
+  margin-top: 0.45em;
+  color: var(--md-muted);
+  font-size: 0.84em;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.gk-markdown .md-image-node[data-md-role='figure']:has(.md-image-caption) {
+  counter-increment: md-figure;
+}
+
+.gk-markdown .md-image-caption:not([data-md-figure-number='off'])::before,
+.gk-markdown
+  figure.md-figure:has(figcaption)
+  > figcaption:not([data-md-figure-number='off'])::before {
+  content: '图 ' counter(md-figure) '  ';
+  color: var(--md-accent-strong);
+  font-weight: 650;
+}
+
+.gk-markdown figure.md-figure:has(figcaption) {
+  counter-increment: md-figure;
+}
+
+.gk-markdown .md-image-credit {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--md-faint);
+  font-size: 0.92em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.gk-markdown .md-image-node[data-md-align='left'] .md-image-caption {
+  text-align: left;
+}
+
+.gk-markdown .md-image-node[data-md-align='right'] .md-image-caption {
+  text-align: right;
+}
+
+.gk-markdown figure.md-image-directive {
+  margin: var(--md-block-gap) 0;
+  text-align: center;
+}
+
+.gk-markdown figure.md-image-directive > img {
+  display: block;
+  margin: 0 auto;
+}
+
+.gk-markdown figure.md-image-directive[data-align='left'] {
+  text-align: left;
+}
+
+.gk-markdown figure.md-image-directive[data-align='left'] > img {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.gk-markdown figure.md-image-directive[data-align='right'] {
+  text-align: right;
+}
+
+.gk-markdown figure.md-image-directive[data-align='right'] > img {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.gk-markdown figure.md-image-directive[data-align='full'] {
+  text-align: center;
+}
+
+.gk-markdown figure.md-image-directive[data-align='full'] > img {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+}
+
+/* Figure alignment is a presentation role, not a property of the source image. */
+.gk-markdown
+  p
+  > .react-renderer.node-image:has(> .md-image-node[data-md-align='full']) {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.gk-markdown .md-image-node[data-md-align='full'] {
+  width: 100%;
+  max-width: 100%;
+}
+
+.gk-markdown .md-image-node[data-md-align='full'] > img {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+}
+
+.gk-markdown
+  p
+  > .react-renderer.node-image:has(> .md-image-node[data-md-align='bleed']) {
+  width: calc(100% + var(--md-bleed-inline) * 2);
+  max-width: none;
+  margin-left: calc(var(--md-bleed-inline) * -1);
+  margin-right: calc(var(--md-bleed-inline) * -1);
+}
+
+.gk-markdown .md-image-node[data-md-align='bleed'] {
+  width: 100%;
+}
+
+.gk-markdown .md-image-node[data-md-align='bleed'] > img {
+  width: 100%;
+  max-height: none;
+  border-radius: 0;
+}
+
+.gk-markdown figure.md-image-directive[data-align='bleed'] {
+  width: calc(100% + var(--md-bleed-inline) * 2);
+  max-width: none;
+  margin-left: calc(var(--md-bleed-inline) * -1);
+  margin-right: calc(var(--md-bleed-inline) * -1);
+  text-align: center;
+}
+
+.gk-markdown figure.md-image-directive[data-align='bleed'] > img {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+.gk-markdown
+  p
+  > .react-renderer.node-image:has(> .md-image-node[data-md-align='left']) {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.gk-markdown
+  p
+  > .react-renderer.node-image:has(> .md-image-node[data-md-align='right']) {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.gk-markdown .md-image-toolbar {
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+}
+
+/* Preview (ReactMarkdown) uses raw images rather than the editor NodeView. */
+.gk-markdown td p > img:only-child,
+.gk-markdown th p > img:only-child {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  max-width: 160px;
+  max-height: 80px;
+  object-fit: contain;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.gk-markdown p > img[data-align='left'] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.gk-markdown p > img[data-align='right'] {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.gk-markdown .md-image-directive[data-align='left'] {
+  text-align: left;
+}
+
+.gk-markdown .md-image-directive[data-align='left'] img {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.gk-markdown .md-image-directive[data-align='right'] {
+  text-align: right;
+}
+
+.gk-markdown .md-image-directive[data-align='right'] img {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.gk-markdown .md-outline-flash {
+  animation: md-outline-flash 1.2s ease;
+  border-radius: 4px;
+}
+
+@keyframes md-outline-flash {
+  0%,
+  30% {
+    background: color-mix(in srgb, var(--md-accent) 18%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-markdown .md-outline-flash {
+    animation: none;
+  }
+}
+
+.gk-markdown .md-image-fallback {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0.85em 0;
+  padding: 0.7em 0.9em;
+  border: 1px dashed var(--md-border-strong);
+  border-radius: var(--md-radius-sm);
+  background: var(--md-surface-subtle);
+  color: var(--md-muted);
+  font-size: 0.86em;
+}
+
+.gk-markdown .md-image-fallback code {
+  max-width: 42ch;
+  overflow: hidden;
+  color: var(--md-faint);
+  font-size: 0.86em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

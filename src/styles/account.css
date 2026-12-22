@@ -1,0 +1,378 @@
+/* Account & Pro settings surface.
+   Workbench chrome uses surface cards; editorial chrome uses hairline rules so
+   the page follows the same settings grammar as the rest of the app. */
+
+.ui-account-scope button:focus-visible,
+.ui-account-scope summary:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.ui-account-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-card) * 1.25);
+}
+
+.ui-account-section {
+  padding: calc(var(--space-card) * 1.25);
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  border-radius: var(--radius-2xl);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    var(--elevation-card);
+  backdrop-filter: blur(8px);
+}
+
+:where(.dark) .ui-account-section {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    var(--elevation-card);
+}
+
+@media (min-width: 640px) {
+  .ui-account-section {
+    padding: calc(var(--space-card) * 1.5);
+  }
+}
+
+.ui-account-section.ui-account-card-compact {
+  padding: var(--space-card);
+  border-radius: var(--radius-xl);
+  box-shadow: none;
+}
+
+[data-settings-variant="editorial"] .ui-account-stack {
+  gap: 0;
+}
+
+[data-settings-variant="editorial"] .ui-account-section {
+  padding: calc(var(--space-card) * 1.5) 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-settings-variant="editorial"] .ui-account-stack > .ui-account-section:first-child,
+[data-settings-variant="editorial"] .ui-account-stack > .ui-account-alert + .ui-account-section {
+  padding-top: 0;
+}
+
+[data-settings-variant="editorial"] .ui-account-stack > .ui-account-section:last-child {
+  padding-bottom: 0;
+  border-bottom-width: 0;
+}
+
+.ui-account-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-control-x);
+  padding: calc(var(--space-card) * 0.75) var(--space-card);
+  border: 1px solid color-mix(in srgb, var(--color-highlight) 32%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-highlight) 7%, transparent);
+  color: var(--color-highlight-strong);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+[data-settings-variant="editorial"] .ui-account-alert {
+  margin-bottom: 1.25rem;
+}
+
+.ui-account-seal {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.ui-account-seal[data-size="lg"] {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.ui-account-seal[data-tone="accent"] {
+  border-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  color: var(--color-accent-strong);
+}
+
+.ui-account-seal[data-tone="warm"] {
+  border-color: color-mix(in srgb, var(--color-highlight) 25%, transparent);
+  background: color-mix(in srgb, var(--color-highlight) 10%, transparent);
+  color: var(--color-highlight-strong);
+}
+
+.ui-account-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.ui-account-chip-neutral {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
+.ui-account-chip-warm {
+  border-color: color-mix(in srgb, var(--color-highlight) 30%, transparent);
+  background: color-mix(in srgb, var(--color-highlight) 10%, transparent);
+  color: var(--color-highlight-strong);
+}
+
+.ui-account-eyebrow {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ui-account-eyebrow-warm {
+  color: var(--color-highlight-strong);
+}
+
+[data-settings-variant="editorial"] .ui-account-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ui-account-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: calc(var(--control-h-lg) + 0.25rem);
+  padding: 0 var(--space-card);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-settings-variant="editorial"] .ui-account-btn {
+  border-radius: var(--radius-md);
+}
+
+.ui-account-btn:disabled {
+  cursor: not-allowed;
+}
+
+.ui-account-btn-sm {
+  height: var(--control-h-md);
+  padding: 0 calc(var(--space-card) * 0.75);
+  font-size: 13px;
+}
+
+.ui-account-btn-warm {
+  background: var(--color-highlight-strong);
+  color: var(--color-on-highlight);
+}
+
+.ui-account-btn-warm:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.ui-account-btn-warm:disabled {
+  opacity: 0.55;
+}
+
+.ui-account-btn-accent {
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+.ui-account-btn-accent:hover:not(:disabled) {
+  background: var(--color-accent);
+}
+
+.ui-account-btn-accent:disabled {
+  border-color: var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.ui-account-btn-outline {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ui-account-btn-outline:hover:not(:disabled) {
+  background: var(--color-surface-subtle);
+}
+
+.ui-account-btn-outline:disabled {
+  opacity: 0.5;
+}
+
+.ui-account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent-strong);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.ui-account-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui-account-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ui-account-link-muted {
+  color: var(--color-text-muted);
+}
+
+.ui-account-link-muted:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.ui-account-link-danger {
+  color: var(--color-danger);
+}
+
+.ui-account-link-danger:hover:not(:disabled) {
+  color: var(--color-danger-strong);
+}
+
+.ui-account-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: calc(var(--control-h-lg) + 0.25rem);
+  padding: 0 calc(var(--space-card) * 0.75);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.4;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ui-account-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.ui-account-input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.ui-account-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+.ui-account-callout {
+  padding: calc(var(--space-card) * 0.875) var(--space-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+.ui-account-callout[data-tone="success"] {
+  border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+.ui-account-disclosure {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.35rem;
+  height: var(--control-h-md);
+  padding: 0 calc(var(--space-card) * 0.75);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+summary:hover .ui-account-disclosure {
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+}
+
+[data-settings-variant="editorial"] .ui-account-disclosure {
+  height: auto;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+[data-settings-variant="editorial"] summary:hover .ui-account-disclosure {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ui-account-plan-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card, var(--radius-xl));
+  background: var(--color-bg);
+}
+
+.ui-account-plan-card[data-featured="true"] {
+  border-color: color-mix(in srgb, var(--color-highlight) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-highlight) 5%, var(--color-surface));
+}
+
+.ui-account-plan-card[data-current="true"] {
+  border-color: color-mix(in srgb, var(--color-accent) 42%, var(--color-border));
+}

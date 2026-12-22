@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-color="folio" data-chrome="editorial" data-layout="editorial" data-type="editorial" data-density="comfortable" data-elevation="inset" data-shape="round">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>FolioBranch · 本地优先的版本化写作工作台</title>
+    <meta name="description" content="把你的小记、长文、分支与版本历史留在自己的文件夹里。FolioBranch 是本地优先的 Markdown 写作工作台，无需登录，不经过云端。" />
+    <meta property="og:title" content="FolioBranch · 本地优先的版本化写作工作台" />
+    <meta property="og:description" content="把你的小记、长文、分支与版本历史留在自己的文件夹里。FolioBranch 是本地优先的 Markdown 写作工作台，无需登录，不经过云端。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Latin display/UI/mono fonts are self-hosted under /fonts; CJK falls back to the system stack. -->
+    <!-- Keep public/theme-init.js in sync with src/appearance/presets.ts. -->
+    <script src="/theme-init.js"></script>
+    <!-- Tauri adds a nonce to this style and the matching source to style-src. -->
+    <style data-csp-nonce-anchor>/* CSP nonce anchor */</style>
+    <script src="/csp-nonce.js"></script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

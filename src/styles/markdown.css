@@ -1,0 +1,13 @@
+/* Markdown content contract — split by layer; keep import order stable. */
+@import './markdown/base.css';
+@import './markdown/tables.css';
+@import './markdown/images.css';
+@import './markdown/directives-blocks.css';
+@import './markdown/directives-layout.css';
+@import './markdown/gallery.css';
+@import './markdown/print.css';
+@import './markdown/directives-media.css';
+@import './markdown/directives-components.css';
+@import './markdown/details-footnotes.css';
+@import './markdown/editor-affordances.css';
+@import './markdown/directives-pack.css';

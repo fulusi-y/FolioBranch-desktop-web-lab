@@ -1,0 +1,29 @@
+/* Timeline month ledger index. Workbench semantic tokens only. */
+.timeline-month-tab {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  display: block;
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+  width: 100%;
+}
+
+.timeline-month-tab:hover {
+  border-color: var(--color-border-strong);
+}
+
+.timeline-month-tab[aria-current='true'] {
+  background: color-mix(in srgb, var(--color-accent-soft) 52%, var(--color-surface));
+  border-color: var(--color-accent);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
+.timeline-month-tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

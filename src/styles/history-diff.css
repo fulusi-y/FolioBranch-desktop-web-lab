@@ -1,0 +1,9 @@
+/* Commit diff review helpers. Semantic workbench tokens only. */
+.commit-diff-block-active {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.commit-diff-block-start {
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}

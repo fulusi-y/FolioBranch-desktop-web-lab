@@ -1,0 +1,6 @@
+{
+  "name": "FolioBranch · 本地优先的版本化写作工作台",
+  "description": "把你的小记、长文、分支与版本历史留在自己的文件夹里。FolioBranch 是本地优先的 Markdown 写作工作台，无需登录，不经过云端。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

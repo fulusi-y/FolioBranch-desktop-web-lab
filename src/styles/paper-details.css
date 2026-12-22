@@ -1,0 +1,101 @@
+/* Local archive / proof details. Tokens only; used on transient or empty
+   surfaces so a view never shows more than one paper detail. */
+.ui-paper-fold {
+  position: relative;
+}
+
+.ui-paper-fold::after {
+  background: linear-gradient(
+    225deg,
+    var(--color-bg) 0 47%,
+    color-mix(in srgb, var(--color-border-strong) 36%, var(--color-surface)) 49% 100%
+  );
+  border-bottom-left-radius: 0.25rem;
+  box-shadow: -1px 1px 3px color-mix(in srgb, var(--color-text) 9%, transparent);
+  content: '';
+  height: 1.1rem;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform-origin: top right;
+  transition: transform var(--duration-fast) var(--ease-out);
+  width: 1.1rem;
+}
+
+.ui-paper-fold:hover::after {
+  transform: scale(1.08);
+}
+
+[data-chrome='editorial'] .ui-paper-fold::after {
+  background: linear-gradient(
+    225deg,
+    var(--color-surface) 0 47%,
+    color-mix(in srgb, var(--color-border-strong) 36%, var(--color-surface)) 49% 100%
+  );
+}
+
+.ui-restore-confirm {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, var(--color-border-subtle));
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.3rem 1.7rem 0.3rem 0.65rem;
+}
+
+[data-chrome='editorial'] .ui-restore-confirm {
+  border-radius: 0;
+}
+
+.ui-registration-mark {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 12px;
+  opacity: 0.72;
+  position: relative;
+  width: 12px;
+}
+
+.ui-registration-mark::before,
+.ui-registration-mark::after {
+  background: var(--color-border-strong);
+  content: '';
+  position: absolute;
+}
+
+.ui-registration-mark::before {
+  bottom: 0;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 1px;
+}
+
+.ui-registration-mark::after {
+  height: 1px;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ui-perforation {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-border-strong) 0 4px,
+    transparent 4px 9px
+  );
+  height: 1px;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-paper-fold::after {
+    transition: none;
+  }
+}

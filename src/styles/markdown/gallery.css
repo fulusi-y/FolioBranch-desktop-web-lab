@@ -1,0 +1,418 @@
+.gk-markdown .md-gallery {
+  margin: var(--md-block-gap) 0;
+}
+
+.gk-markdown .md-gallery-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.65em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--md-border);
+  color: var(--md-muted);
+  font-size: 0.86em;
+}
+
+.gk-markdown .md-gallery-heading > svg {
+  color: var(--md-accent);
+}
+
+.gk-markdown .md-gallery-count {
+  color: var(--md-faint);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.gk-markdown .md-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--md-gallery-cols, 3), minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .gk-markdown .md-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gk-markdown .md-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gk-markdown .md-split[data-side='right'] .md-split-media {
+    order: 1;
+  }
+
+  .gk-markdown .md-split[data-side='right'] .md-split-copy {
+    order: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .gk-markdown .md-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tiptap wraps block children in content DOM containers; let paragraphs
+   become the actual grid items. */
+.gk-markdown .md-gallery-grid > [data-node-view-content-react] {
+  display: contents;
+}
+
+.gk-markdown .md-gallery-grid > p,
+.gk-markdown .md-gallery-grid > [data-node-view-content-react] > p {
+  display: flex;
+  min-width: 0;
+  aspect-ratio: var(--md-gallery-ratio, 1 / 1);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--md-radius-sm);
+  background: var(--md-surface-subtle);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p,
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p {
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] img:not(.ProseMirror-separator) {
+  object-fit: cover;
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(1),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(1) {
+  width: var(--md-jw-1);
+  height: var(--md-jh-1);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(2),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(2) {
+  width: var(--md-jw-2);
+  height: var(--md-jh-2);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(3),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(3) {
+  width: var(--md-jw-3);
+  height: var(--md-jh-3);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(4),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(4) {
+  width: var(--md-jw-4);
+  height: var(--md-jh-4);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(5),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(5) {
+  width: var(--md-jw-5);
+  height: var(--md-jh-5);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(6),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(6) {
+  width: var(--md-jw-6);
+  height: var(--md-jh-6);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(7),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(7) {
+  width: var(--md-jw-7);
+  height: var(--md-jh-7);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(8),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(8) {
+  width: var(--md-jw-8);
+  height: var(--md-jh-8);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(9),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(9) {
+  width: var(--md-jw-9);
+  height: var(--md-jh-9);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(10),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(10) {
+  width: var(--md-jw-10);
+  height: var(--md-jh-10);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(11),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(11) {
+  width: var(--md-jw-11);
+  height: var(--md-jh-11);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(12),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(12) {
+  width: var(--md-jw-12);
+  height: var(--md-jh-12);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(13),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(13) {
+  width: var(--md-jw-13);
+  height: var(--md-jh-13);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(14),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(14) {
+  width: var(--md-jw-14);
+  height: var(--md-jh-14);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(15),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(15) {
+  width: var(--md-jw-15);
+  height: var(--md-jh-15);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(16),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(16) {
+  width: var(--md-jw-16);
+  height: var(--md-jh-16);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(17),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(17) {
+  width: var(--md-jw-17);
+  height: var(--md-jh-17);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(18),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(18) {
+  width: var(--md-jw-18);
+  height: var(--md-jh-18);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(19),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(19) {
+  width: var(--md-jw-19);
+  height: var(--md-jh-19);
+}
+
+.gk-markdown .md-gallery-grid[data-layout='justified'] > p:nth-child(20),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(20) {
+  width: var(--md-jw-20);
+  height: var(--md-jh-20);
+}
+
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > p:nth-child(n + 21),
+.gk-markdown
+  .md-gallery-grid[data-layout='justified']
+  > [data-node-view-content-react]
+  > p:nth-child(n + 21) {
+  width: 160px;
+  height: 200px;
+}
+
+.gk-markdown .md-gallery-grid p > .react-renderer.node-image,
+.gk-markdown .md-gallery-grid .md-image-node {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* Keep the image toolbar inside the tile: the heading above a gallery would
+   otherwise intercept it, and the tile clips anything positioned above it. */
+.gk-markdown .md-gallery-grid .md-image-toolbar {
+  top: 6px;
+}
+
+.gk-markdown .md-gallery-grid img:not(.ProseMirror-separator) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: var(--md-gallery-fit, cover);
+}
+
+.gk-markdown .md-gallery-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.3em;
+  border: 1px solid var(--md-border);
+  border-radius: 999px;
+  padding: 0.18em 0.6em;
+  color: var(--md-muted);
+  font-size: 0.92em;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.gk-markdown .md-gallery-toggle:hover {
+  border-color: var(--md-accent);
+  color: var(--md-accent-strong);
+}
+
+.gk-markdown .md-gallery-toggle-icon {
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0;
+}
+
+.gk-markdown .md-gallery-hint {
+  margin-top: 0.45em;
+  color: var(--md-faint);
+  font-size: 0.8em;
+}
+
+.gk-markdown details.md-gallery {
+  padding: 0.55em 0.7em;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius-sm);
+}
+
+.gk-markdown details.md-gallery > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--md-muted);
+  font-size: 0.86em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gk-markdown details.md-gallery > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gk-markdown details.md-gallery > summary > svg {
+  color: var(--md-accent);
+}
+
+.gk-markdown details.md-gallery[open] > summary {
+  margin-bottom: 0.6em;
+}
+
+.gk-markdown figure.md-figure {
+  margin: var(--md-block-gap) 0;
+  text-align: center;
+}
+
+.gk-markdown figure.md-figure > img {
+  margin: 0 auto;
+}
+
+.gk-markdown .md-caption,
+.gk-markdown figcaption {
+  margin-top: 0.45em;
+  color: var(--md-muted);
+  font-size: 0.84em;
+  line-height: 1.55;
+}
+
+.gk-markdown video,
+.gk-markdown audio,
+.gk-markdown iframe {
+  max-width: 100%;
+}
+
+.gk-markdown video {
+  max-height: 72vh;
+  border-radius: var(--md-radius);
+  object-fit: contain;
+}
+
+.gk-markdown audio {
+  width: 100%;
+}
+
+.gk-markdown iframe {
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+}
+
+.gk-markdown .md-embed {
+  margin: var(--md-block-gap) 0;
+}

@@ -1,0 +1,173 @@
+@media print {
+  .gk-markdown {
+    --md-bleed-inline: 0;
+    counter-reset: md-figure;
+  }
+
+  .gk-markdown p,
+  .gk-markdown li {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .gk-markdown li,
+  .gk-markdown tr {
+    break-inside: avoid;
+  }
+
+  .gk-markdown h1,
+  .gk-markdown h2,
+  .gk-markdown h3,
+  .gk-markdown h4,
+  .gk-markdown .md-document-header,
+  .gk-markdown .md-section-head,
+  .gk-markdown .md-steps-head,
+  .gk-markdown .md-stats-head,
+  .gk-markdown .md-callout-heading,
+  .gk-markdown .md-details > summary,
+  .gk-markdown .md-toc-head {
+    break-after: avoid;
+  }
+
+  .gk-markdown .md-section-head,
+  .gk-markdown .md-steps-head,
+  .gk-markdown .md-stats-head,
+  .gk-markdown .md-toc-head {
+    break-inside: avoid;
+  }
+
+  /* Paper space is tighter than the reading canvas; trim screen-scale
+     section rhythm so a section header can share the page with preceding
+     content instead of being pushed wholesale to the next page. */
+  .gk-markdown .md-document-header {
+    margin-bottom: 1.25em;
+    padding-bottom: 0.8em;
+  }
+
+  .gk-markdown .md-toc {
+    margin: 1em 0;
+    padding: 0.7em 0.9em;
+  }
+
+  .gk-markdown .md-section {
+    margin: 1.5em 0;
+    padding-top: 0.8em;
+  }
+
+  .gk-markdown .md-section-head {
+    margin-bottom: 0.8em;
+  }
+
+  .gk-markdown .md-section-title {
+    margin-bottom: 0.25em;
+  }
+
+  .gk-markdown .md-steps {
+    margin: 1.2em 0;
+  }
+
+  .gk-markdown .md-pullquote {
+    margin: 1.2em auto;
+  }
+
+  .gk-markdown .md-hero[data-break='page'],
+  .gk-markdown .md-section[data-break='page'] {
+    break-before: page;
+  }
+
+  .gk-markdown .md-image-toolbar,
+  .gk-markdown .md-image-resize-handle,
+  .gk-markdown .md-image-size-badge,
+  .gk-markdown .md-cover-toolbar,
+  .gk-markdown .md-split-inspector,
+  .gk-markdown .md-section-inspector,
+  .gk-markdown .md-hero-inspector,
+  .gk-markdown .md-sidenote-inspector,
+  .gk-markdown .md-summary-inspector,
+  .gk-markdown .md-pullquote-inspector,
+  .gk-markdown .md-steps-inspector,
+  .gk-markdown .md-stats-inspector,
+  .gk-markdown .md-gallery-toggle {
+    display: none !important;
+  }
+
+  /* Long sections must flow across pages. Keeping a whole .md-section
+     unbreakable pushes the next section forward and leaves half-empty pages. */
+  .gk-markdown figure,
+  .gk-markdown .md-split,
+  .gk-markdown .md-gallery,
+  .gk-markdown .md-hero,
+  .gk-markdown .md-sidenote,
+  .gk-markdown .md-summary,
+  .gk-markdown .md-pullquote,
+  .gk-markdown .md-stats,
+  .gk-markdown .md-steps li,
+  .gk-markdown .md-callout,
+  .gk-markdown .md-details,
+  .gk-markdown .md-toc,
+  .gk-markdown .md-card,
+  .gk-markdown ul.contains-task-list {
+    break-inside: avoid;
+  }
+
+  /* Print content width on A4 is ~672px, which falls under the 768px
+     responsive breakpoint. Restore desktop split/gallery layout in print. */
+  .gk-markdown .md-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .gk-markdown .md-split[data-side='right'] .md-split-media {
+    order: 2;
+  }
+
+  .gk-markdown .md-split[data-side='right'] .md-split-copy {
+    order: 1;
+  }
+
+  .gk-markdown .md-gallery-grid {
+    grid-template-columns: repeat(var(--md-gallery-cols, 3), minmax(0, 1fr));
+  }
+
+  /* Keep figures within one page's content box. */
+  .gk-markdown figure img,
+  .gk-markdown .md-image-node > img {
+    width: auto;
+    max-width: 100%;
+    max-height: 185mm;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .gk-markdown figure.md-image-directive[data-align='full'] > img,
+  .gk-markdown figure.md-image-directive[data-align='bleed'] > img,
+  .gk-markdown .md-image-node[data-md-align='full'] > img,
+  .gk-markdown .md-image-node[data-md-align='bleed'] > img {
+    width: 100%;
+    max-height: 200mm;
+  }
+
+  .gk-markdown .md-split-media img.md-split-image {
+    width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
+  .gk-markdown .md-cover-image,
+  .gk-markdown .md-cover > img {
+    max-height: 110mm;
+  }
+
+  .gk-markdown .md-sidenote,
+  .gk-markdown .md-sidenote[data-side='left'] {
+    float: none;
+    clear: none;
+    width: auto;
+    margin: 1em 0;
+    padding: 0.65em 0.85em;
+    border: 1px solid var(--md-border);
+    border-left: 2px solid var(--md-accent);
+    border-radius: var(--md-radius);
+    background: transparent;
+    font-size: 0.85em;
+  }
+}

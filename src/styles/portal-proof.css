@@ -1,0 +1,177 @@
+/* Portal proofing surfaces: registration/fold/perforation details, title blocks,
+   issued credentials and payment states. Semantic Portal tokens only. */
+
+/* ------------------------------------------------ editorial proof details */
+.mk-proof-frame {
+  position: relative;
+}
+
+.mk-proof-frame::before,
+.mk-proof-frame::after {
+  background:
+    linear-gradient(var(--mk-line-strong), var(--mk-line-strong)) center / 1px 100% no-repeat,
+    linear-gradient(var(--mk-line-strong), var(--mk-line-strong)) center / 100% 1px no-repeat;
+  content: '';
+  height: 14px;
+  opacity: 0.65;
+  pointer-events: none;
+  position: absolute;
+  width: 14px;
+}
+
+.mk-proof-frame::before {
+  right: 0.55rem;
+  top: 0.55rem;
+}
+
+.mk-proof-frame::after {
+  bottom: 0.55rem;
+  left: 0.55rem;
+}
+
+.mk-folded-corner {
+  position: relative;
+}
+
+.mk-folded-corner::after {
+  background: linear-gradient(
+    225deg,
+    var(--mk-bg) 0 47%,
+    color-mix(in srgb, var(--mk-line) 55%, var(--mk-surface)) 49% 100%
+  );
+  border-bottom-left-radius: 0.4rem;
+  box-shadow: -2px 2px 5px color-mix(in srgb, var(--mk-ink) 9%, transparent);
+  content: '';
+  height: 1.55rem;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform-origin: top right;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  width: 1.55rem;
+}
+
+.mk-folded-corner:hover::after {
+  transform: scale(1.2);
+}
+
+.mk-perforation {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--mk-line-strong) 0 4px,
+    transparent 4px 9px
+  );
+  height: 1px;
+}
+
+.mk-ticket-notch {
+  position: relative;
+}
+
+.mk-ticket-notch::before,
+.mk-ticket-notch::after {
+  background: var(--mk-bg);
+  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  content: '';
+  height: 0.85rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.85rem;
+}
+
+.mk-ticket-notch::before {
+  left: -0.45rem;
+}
+
+.mk-ticket-notch::after {
+  right: -0.45rem;
+}
+
+/* ------------------------------------------------ title block, credential, seal */
+.mk-titleblock {
+  background: var(--mk-line);
+  border: 1px solid var(--mk-line);
+  border-radius: 1rem;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.mk-titleblock-cell {
+  background: var(--mk-surface);
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+}
+
+.mk-credential {
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line-strong);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  padding: 1.15rem;
+  position: relative;
+}
+
+.mk-issued-seal {
+  align-items: center;
+  background: color-mix(in srgb, var(--mk-accent-soft) 58%, var(--mk-surface));
+  border: 1px solid var(--mk-accent);
+  border-radius: 999px;
+  color: var(--mk-accent);
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  gap: 0.1rem;
+  height: 4.6rem;
+  justify-content: center;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  width: 4.6rem;
+}
+
+.mk-pay-primary {
+  align-items: stretch;
+  background: var(--mk-ink);
+  border-radius: 0.9rem;
+  color: var(--mk-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 0;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  width: 100%;
+}
+
+.mk-pay-primary:hover:not(:disabled) {
+  background: var(--mk-accent);
+  color: var(--mk-on-accent);
+}
+
+.mk-pay-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mk-pay-primary small {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.72;
+}
+
+.mk-pay-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  .mk-ticket-notch::before,
+  .mk-ticket-notch::after {
+    display: none;
+  }
+}

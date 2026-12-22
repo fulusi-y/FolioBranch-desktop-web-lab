@@ -1,0 +1,43 @@
+/* Type pack: display and reading typography only.
+   The application shell keeps its fixed UI font; changing it would break
+   toolbars, controls, and icon alignment. */
+
+[data-type="editorial"] {
+  --font-display: "Newsreader", "Noto Serif SC", "Songti SC", "SimSun", "STSong", Georgia, serif;
+  --font-reading: "Newsreader", "Noto Serif SC", "Songti SC", "SimSun", "STSong", Georgia, serif;
+  --weight-display: 500;
+  --tracking-display: -0.012em;
+}
+
+[data-type="workbench"] {
+  --font-display: "Fraunces", "Noto Serif SC", "Songti SC", "SimSun", "STSong", Georgia, serif;
+  --font-reading: var(--font-ui);
+  --weight-display: 600;
+  --tracking-display: 0;
+}
+
+/* Editorial headings are lighter and more open than the workbench. */
+[data-type="editorial"] .font-serif-editorial.font-semibold,
+[data-type="editorial"] .font-serif-editorial.font-bold {
+  font-weight: 500;
+}
+
+[data-type="editorial"] .font-serif-editorial {
+  letter-spacing: -0.012em;
+}
+
+[data-type="editorial"] .folio-page-title {
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+/* Memo stream: editorial reading uses serif manuscript copy. */
+[data-type="editorial"] .memo-editorial .gk-markdown,
+[data-type="editorial"] .memo-editorial .gk-markdown.gk-markdown-compact {
+  font-family: var(--font-reading);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text);
+}

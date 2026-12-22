@@ -1,0 +1,350 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+@import "./appearance/colors.generated.css";
+@import "./appearance/tokens/semantic.css";
+@import "./appearance/tokens/type.css";
+@import "./appearance/tokens/shape.css";
+@import "./appearance/tokens/elevation.css";
+@import "./appearance/tokens/density.css";
+@import "./styles/components.css";
+@import "./styles/primitives.css";
+@import "./styles/account.css";
+@import "./styles/markdown.css";
+@import "./styles/portal.css";
+@import "./styles/portal-proof.css";
+@import "./styles/history-diff.css";
+@import "./styles/extension-topology.css";
+@import "./styles/timeline-ledger.css";
+@import "./styles/settings-facts.css";
+@import "./styles/paper-details.css";
+
+@theme {
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.5;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.55;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+  }
+
+  html.desktop-widget-surface,
+  html.desktop-widget-surface body,
+  html.desktop-tray-surface,
+  html.desktop-tray-surface body {
+    background: transparent !important;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--color-selection);
+  }
+}
+
+/* Theme scrollbars from semantic tokens so they recede with every palette. */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-text) 16%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-text) 28%, transparent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Marketing site
+   A quieter, print-inspired surface used by the public site, pricing and
+   checkout. The workbench keeps its own editorial tokens above.
+   -------------------------------------------------------------------------- */
+.marketing-site {
+  --mk-bg: var(--color-bg);
+  --mk-surface: var(--color-surface);
+  --mk-surface-2: var(--color-surface-subtle);
+  --mk-ink: var(--color-text);
+  --mk-ink-soft: var(--color-text-secondary);
+  --mk-muted: var(--color-text-muted);
+  --mk-line: var(--color-border);
+  --mk-line-strong: var(--color-border-strong);
+  --mk-accent: var(--color-accent);
+  --mk-accent-soft: var(--color-accent-soft);
+  --mk-amber: var(--color-highlight);
+  --mk-on-accent: var(--color-on-accent);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(
+      circle at 12% 0%,
+      color-mix(in srgb, var(--color-accent) 6%, transparent),
+      transparent 34rem
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      color-mix(in srgb, var(--color-highlight) 5%, transparent),
+      transparent 28rem
+    );
+  background-repeat: no-repeat;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+  min-height: 100dvh;
+}
+
+.marketing-site > header,
+.marketing-site > footer {
+  flex-shrink: 0;
+}
+
+.marketing-site > main {
+  flex: 1 0 auto;
+}
+
+.marketing-site main [id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.marketing-section {
+  padding-bottom: clamp(3.25rem, 5.2vw, 4.75rem);
+  padding-top: clamp(3.25rem, 5.2vw, 4.75rem);
+}
+
+.marketing-section-tight {
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.marketing-site a:focus-visible,
+.marketing-site button:focus-visible,
+.marketing-site summary:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 3px;
+}
+
+.marketing-site ::selection {
+  background: var(--color-selection);
+}
+
+.marketing-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.marketing-label {
+  color: var(--mk-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.marketing-primary,
+.marketing-secondary,
+.marketing-ghost {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-content: center;
+  line-height: 1;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marketing-primary {
+  background: var(--mk-ink);
+  color: var(--mk-bg);
+}
+
+.marketing-primary:hover {
+  background: var(--mk-accent);
+  color: var(--mk-on-accent);
+}
+
+.marketing-secondary {
+  background: transparent;
+  border: 1px solid var(--mk-line-strong);
+  color: var(--mk-ink);
+}
+
+.marketing-secondary:hover {
+  background: var(--mk-surface);
+  border-color: var(--mk-ink);
+}
+
+.marketing-ghost {
+  color: var(--mk-ink-soft);
+  min-height: auto;
+  padding: 0;
+}
+
+.marketing-ghost:hover {
+  color: var(--mk-ink);
+}
+
+.marketing-primary:active,
+.marketing-secondary:active {
+  transform: translateY(1px);
+}
+
+.marketing-primary:disabled,
+.marketing-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.marketing-card {
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  border-radius: 1.25rem;
+}
+
+.marketing-header {
+  background: color-mix(in srgb, var(--mk-bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.marketing-header .marketing-primary,
+.marketing-header .marketing-secondary {
+  font-size: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+}
+
+.marketing-input {
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line-strong);
+  border-radius: 0.75rem;
+  color: var(--mk-ink);
+  font-size: 0.875rem;
+  min-height: 2.875rem;
+  padding: 0 0.9rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+  width: 100%;
+}
+
+.marketing-input::placeholder {
+  color: var(--mk-muted);
+}
+
+.marketing-input:focus {
+  border-color: var(--mk-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mk-accent) 18%, transparent);
+  outline: none;
+}
+
+.marketing-code {
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: 1rem;
+  color: var(--color-code-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.marketing-index {
+  color: color-mix(in srgb, var(--mk-accent) 44%, var(--mk-bg));
+}
+
+.marketing-folio {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.55), transparent 42%),
+    var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 28px 70px -48px rgba(25, 27, 24, 0.55);
+}
+
+.dark .marketing-folio {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent 42%),
+    var(--mk-surface);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 28px 70px -48px rgba(0, 0, 0, 0.8);
+}
+
+.marketing-hairline {
+  border-color: var(--mk-line);
+}
+
+.marketing-link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  padding-bottom: 0.12rem;
+}
+
+.marketing-link-underline:hover {
+  background-size: 0 1px;
+}
+
+@media (max-width: 767px) {
+  .marketing-primary,
+  .marketing-secondary {
+    min-height: 2.625rem;
+    padding: 0 1rem;
+  }
+}
