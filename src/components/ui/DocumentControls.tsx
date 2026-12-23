@@ -93,6 +93,7 @@ interface LabelPickerPopoverProps {
   onChange: (nextNames: string[]) => void;
   placement?: 'top-left' | 'bottom-left';
   showText?: boolean;
+  count?: number;
   className?: string;
 }
 
@@ -102,6 +103,7 @@ export const LabelPickerPopover: React.FC<LabelPickerPopoverProps> = ({
   onChange,
   placement = 'top-left',
   showText = false,
+  count,
   className,
 }) => {
   const [open, setOpen] = useState(false);
@@ -153,8 +155,8 @@ export const LabelPickerPopover: React.FC<LabelPickerPopoverProps> = ({
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex h-7 items-center justify-center gap-1 rounded-md text-xs text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-subtle)] dark:hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]',
-          showText ? 'px-2' : 'w-7'
+          'flex h-7 items-center justify-center gap-1 rounded-lg text-xs text-[var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]',
+          showText || (typeof count === 'number' && count > 0) ? 'px-2' : 'w-7'
         )}
         aria-label="管理标签"
         aria-expanded={open}
@@ -162,6 +164,11 @@ export const LabelPickerPopover: React.FC<LabelPickerPopoverProps> = ({
       >
         <Hash className="h-3.5 w-3.5" />
         {showText ? <span>标签</span> : null}
+        {!showText && typeof count === 'number' && count > 0 ? (
+          <span className="2xl:hidden text-2xs font-medium tabular-nums text-[var(--color-text-muted)]">
+            {count}
+          </span>
+        ) : null}
       </button>
 
       {open ? (

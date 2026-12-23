@@ -16,6 +16,7 @@ export const ExplorerDraftRow: React.FC<ExplorerDraftRowProps> = ({ tab, explore
     dirtyMap,
     isEditorial,
     activeItemRef,
+    setFocusedFolderId,
     onActivateDocTab,
     setMenu,
   } = explorer;
@@ -27,7 +28,10 @@ export const ExplorerDraftRow: React.FC<ExplorerDraftRowProps> = ({ tab, explore
   return (
     <div
       ref={isActive ? activeItemRef : undefined}
-      onClick={() => onActivateDocTab(tab.key)}
+      onClick={() => {
+        setFocusedFolderId(null);
+        onActivateDocTab(tab.key);
+      }}
       onContextMenu={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -35,34 +39,35 @@ export const ExplorerDraftRow: React.FC<ExplorerDraftRowProps> = ({ tab, explore
       }}
       title={`${tab.title}（未保存草稿）`}
       className={cn(
-        'group relative flex cursor-pointer items-center justify-between gap-1.5 transition-all',
-        isEditorial ? 'py-2 pl-2.5 pr-1 text-xs' : 'rounded-lg px-2 py-1.5 text-xs',
+        'group relative flex cursor-pointer items-center justify-between gap-1.5 transition-all duration-150',
+        isEditorial ? 'py-2 pl-2 pr-1 text-xs' : 'rounded-[8px] px-2 py-1.5 text-xs',
         isActive
           ? cn(
-              'text-[var(--color-text)] font-medium before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[2.5px] before:rounded-full before:bg-[var(--color-accent)]',
-              !isEditorial && 'bg-[var(--color-surface)] shadow-2xs ring-1 ring-[var(--color-border)]'
+              'font-medium',
+              isEditorial
+                ? 'bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] text-[var(--color-text)]'
+                : 'bg-[color-mix(in_srgb,var(--color-accent)_11%,transparent)] text-[var(--color-accent-strong)] dark:bg-[color-mix(in_srgb,var(--color-accent)_16%,transparent)] dark:text-[var(--color-text)]'
             )
-          : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)]/80'
+          : 'text-[var(--color-text-muted)] hover:bg-[color-mix(in_srgb,var(--color-text)_4.5%,transparent)] hover:text-[var(--color-text)]'
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-1.5 pl-4">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <FileText
           className={cn(
             'h-3.5 w-3.5 shrink-0',
             isActive
               ? 'text-[var(--color-accent)]'
-              : 'text-[color-mix(in_srgb,var(--color-accent)_60%,transparent)] dark:text-[color-mix(in_srgb,var(--color-accent)_60%,transparent)]'
+              : 'text-[color-mix(in_srgb,var(--color-accent)_60%,transparent)]'
           )}
         />
         <span className="truncate italic">{tab.title}</span>
       </div>
-      <span
-        className={cn(
-          'h-1.5 w-1.5 shrink-0 rounded-full',
-          isDirty ? 'bg-[var(--color-highlight)]' : 'bg-[color-mix(in_srgb,var(--color-accent)_65%,transparent)]'
-        )}
-        title={isDirty ? '未保存（按 ⌘S 保存提交）' : '空白草稿'}
-      />
+      {isDirty ? (
+        <span
+          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-highlight)]"
+          title="未保存（按 ⌘S 保存提交）"
+        />
+      ) : null}
     </div>
   );
 };

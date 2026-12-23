@@ -21,6 +21,10 @@ export const ThemeBackdrop: React.FC = () => {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[var(--color-bg)] transition-colors duration-300"
     >
+      {/* Subtle drifting ambient color blooms for architectural depth */}
+      <div className="ui-ambient-orb-a absolute -left-[12%] -top-[18%] h-[420px] w-[420px] rounded-full opacity-90" />
+      <div className="ui-ambient-orb-b absolute -bottom-[16%] -right-[10%] h-[460px] w-[460px] rounded-full opacity-85" />
+
       {imageVisible ? (
         <>
           <img
@@ -30,7 +34,7 @@ export const ThemeBackdrop: React.FC = () => {
             decoding="async"
             onError={() => setFailedSrc(artwork.image)}
             style={artwork.position ? { objectPosition: artwork.position } : undefined}
-            className="ui-backdrop-img"
+            className="ui-backdrop-img relative"
           />
           <div className="ui-backdrop-scrim" />
         </>

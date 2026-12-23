@@ -13,9 +13,7 @@ export interface ActivityRailProps {
   onSelectSpace: (view: MainNavView) => void;
   onOpenQuickCapture: () => void;
   onOpenCommandPalette: () => void;
-  onOpenSettings?: () => void;
-  onOpenAccountSettings: () => void;
-  workspaceSwitcher: ReactNode;
+  accountHub?: ReactNode;
 }
 
 export interface RailItemDef {
@@ -48,7 +46,6 @@ export function buildRailSpaceItems({
       tooltip: memoCount > 0 ? `小记灵感墙 (${memoCount})` : '小记灵感墙',
       icon: 'memo',
       activeColor: 'text-[var(--color-highlight)]',
-      count: memoCount,
     },
     {
       id: 'labels',
@@ -56,7 +53,6 @@ export function buildRailSpaceItems({
       tooltip: labelCount > 0 ? `标签管理 (${labelCount})` : '标签管理与清理',
       icon: 'labels',
       activeColor: 'text-[var(--color-info)]',
-      count: labelCount,
     },
     {
       id: 'timeline',

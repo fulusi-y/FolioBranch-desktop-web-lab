@@ -18,9 +18,7 @@ export const ActivityRail: React.FC<ActivityRailProps> = ({
   onSelectSpace,
   onOpenQuickCapture,
   onOpenCommandPalette,
-  onOpenSettings,
-  onOpenAccountSettings,
-  workspaceSwitcher,
+  accountHub,
 }) => {
   const rail = useActivityRail({ activeTab, memoCount, labelCount });
 
@@ -28,31 +26,29 @@ export const ActivityRail: React.FC<ActivityRailProps> = ({
     <aside
       aria-label="主工作区导航"
       className={cn(
-        'relative z-30 flex h-full shrink-0 flex-col items-center justify-between border-r border-[var(--color-border)] bg-[var(--color-bg)] py-2.5 select-none transition-[width] duration-150',
+        'ui-frosted-rail relative z-30 flex h-full shrink-0 flex-col items-center justify-between overflow-y-auto border-r border-[color-mix(in_srgb,var(--color-border)_58%,transparent)] py-2.5 select-none transition-[width] duration-150 [scrollbar-width:none]',
         rail.showLabels ? 'w-[66px]' : 'w-[54px]'
       )}
     >
-      {/* Top Workspace Switcher + Global Capture + Search */}
+      {/* Top Global Capture + Search + Writing Studio & Knowledge Spaces */}
       <ActivityRailTopSection
         rail={rail}
         activeTab={activeTab}
         sidebarCollapsed={sidebarCollapsed}
         openDocCount={openDocCount}
-        workspaceSwitcher={workspaceSwitcher}
         onEnterNotesWorkspace={onEnterNotesWorkspace}
         onSelectSpace={onSelectSpace}
         onOpenQuickCapture={onOpenQuickCapture}
         onOpenCommandPalette={onOpenCommandPalette}
       />
 
-      {/* Bottom Utilities: Account/Pro, Trash, Settings, Theme */}
+      {/* Bottom Utilities: Trash + Avatar Account/System Hub */}
       <ActivityRailBottomSection
         rail={rail}
         activeTab={activeTab}
         trashCount={trashCount}
         onSelectSpace={onSelectSpace}
-        onOpenSettings={onOpenSettings}
-        onOpenAccountSettings={onOpenAccountSettings}
+        accountHub={accountHub}
       />
     </aside>
   );

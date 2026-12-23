@@ -2,6 +2,7 @@ import type React from 'react';
 import type {
   ClosableSpaceView,
   MainNavView,
+  SettingsSection,
   WorkspaceTabMeta,
 } from '../../hooks/usePrefs';
 import type {
@@ -52,8 +53,9 @@ export interface WorkspaceShellProps {
   onCreateDraftInFolder: (folderId: string | null) => void;
   onOpenQuickCapture: () => void;
   onOpenCommandPalette: () => void;
-  onOpenSettings?: () => void;
+  onOpenSettings?: (section?: SettingsSection) => void;
   onOpenAccountSettings: () => void;
+  onOpenWelcome?: () => void;
   onToggleSidebar: (collapsed: boolean) => void;
   onDropNoteToFolder: (noteId: string, folderId: string | null) => void;
   activeWorkspace: WorkspaceDTO | null;

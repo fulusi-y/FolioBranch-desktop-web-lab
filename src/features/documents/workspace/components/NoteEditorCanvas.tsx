@@ -65,9 +65,10 @@ export const NoteEditorCanvas: React.FC<NoteEditorCanvasProps> = ({
       <div ref={editorCanvasRef} className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex min-h-full flex-col px-4 py-5 sm:px-6 sm:py-6">
           <article
+            key={doc.boundId ?? 'draft-sheet'}
             ref={sheetRef}
             className={cn(
-              'editor-sheet group/sheet relative mx-auto flex w-full flex-1 flex-col rounded-2xl border shadow-[var(--shadow-sheet)]',
+              'editor-sheet ui-sheet-elevated group/sheet relative mx-auto flex w-full flex-1 flex-col rounded-2xl border border-[color-mix(in_srgb,var(--color-border)_62%,transparent)]',
               showSheetTitle && 'editor-sheet--titled',
               isWideCanvas
                 ? 'max-w-[1120px] 2xl:max-w-[1200px]'
@@ -85,7 +86,7 @@ export const NoteEditorCanvas: React.FC<NoteEditorCanvasProps> = ({
                   openPopover === 'info' && 'opacity-100'
                 )}
               >
-                <span className={cn('absolute inset-y-0 left-0 w-[4px]', colorDef.edge)} />
+                <span className={cn('absolute inset-x-10 top-0 h-[2.5px] rounded-b-full', colorDef.edge)} />
               </span>
             ) : null}
             {doc.loading ? (
@@ -149,12 +150,20 @@ export const NoteEditorCanvas: React.FC<NoteEditorCanvasProps> = ({
                         {doc.detail.lead}
                       </p>
                     ) : null}
-                    {doc.detail?.meta ? (
-                      <div className="mt-2 text-2xs tracking-[0.02em] text-[var(--color-text-faint)]">
-                        {doc.detail.meta}
+                    {doc.detail?.meta || doc.labelNames.length > 0 ? (
+                      <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-2xs tracking-[0.02em] text-[var(--color-text-faint)]">
+                        {doc.detail?.meta ? <span>{doc.detail.meta}</span> : null}
+                        {doc.detail?.meta && doc.labelNames.length > 0 ? (
+                          <span aria-hidden="true">·</span>
+                        ) : null}
+                        {doc.labelNames.map((name) => (
+                          <span key={name} className="font-medium text-[var(--color-text-muted)]">
+                            #{name}
+                          </span>
+                        ))}
                       </div>
                     ) : null}
-                    <div className="mt-5 h-px bg-[var(--color-border)]/70" aria-hidden="true" />
+                    <div className="mt-5 h-px bg-[color-mix(in_srgb,var(--color-border)_65%,transparent)]" aria-hidden="true" />
                   </div>
                 ) : null}
                 <div

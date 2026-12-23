@@ -70,7 +70,7 @@ export const NoteToolbar: React.FC<NoteToolbarProps> = ({
   <div
     ref={popoverRootRef}
     data-testid="note-toolbar"
-    className="relative z-40 flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[var(--color-border)]/80 px-4 text-xs"
+    className="ui-frosted-bar relative z-40 flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[color-mix(in_srgb,var(--color-border)_50%,transparent)] px-4 text-xs"
   >
     <NoteToolbarLeft
       doc={doc}

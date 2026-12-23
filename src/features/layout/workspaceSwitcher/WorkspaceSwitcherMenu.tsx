@@ -2,7 +2,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import {
   Check,
-  FolderGit2,
+  Layers,
   Loader2,
   Lock,
   Plus,
@@ -84,7 +84,7 @@ export const WorkspaceSwitcherMenu: React.FC<WorkspaceSwitcherMenuProps> = ({
                 {workspace.kind === 'sample' ? (
                   <Lock className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-faint)]" />
                 ) : (
-                  <FolderGit2
+                  <Layers
                     className={cn(
                       'h-3.5 w-3.5 shrink-0',
                       isCurrent ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-faint)]'

@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ChevronsDownUp,
-  FilePlus2,
   FolderPlus,
   LocateFixed,
   Search,
@@ -29,7 +28,6 @@ export const ExplorerToolbar: React.FC<ExplorerToolbarProps> = ({ explorer }) =>
     activeDraftKey,
     actions,
     revealActiveFile,
-    onCreateDraftInFolder,
   } = explorer;
   const hasActiveDoc = Boolean(activeNoteId || activeDraftKey);
 
@@ -40,14 +38,14 @@ export const ExplorerToolbar: React.FC<ExplorerToolbarProps> = ({ explorer }) =>
         <button
           type="button"
           onClick={() => setFocusedFolderId(null)}
-          className="flex items-center gap-1.5 text-2xs font-semibold tracking-wide text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-text)]"
+          className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-text)]"
           title="点击取消文件夹选中（新建默认落在根目录）"
         >
-          <span>工作区文件</span>
-          <span className="font-normal text-[var(--color-text-muted)] tabular-nums">{notes.length}</span>
+          <span>笔记目录</span>
+          <span className="font-normal opacity-75 tabular-nums">{notes.length}</span>
         </button>
 
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => {
@@ -59,57 +57,47 @@ export const ExplorerToolbar: React.FC<ExplorerToolbarProps> = ({ explorer }) =>
               }
             }}
             className={cn(
-              'rounded p-1 transition-colors',
+              'rounded-[6px] p-1 transition-colors',
               filterOpen || filterQuery
                 ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)]'
-                : 'text-[var(--color-text-faint)] hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] hover:text-[var(--color-text)] dark:hover:bg-[var(--color-surface-subtle)] dark:hover:text-[var(--color-text)]'
+                : 'text-[var(--color-text-faint)] hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]'
             )}
             title="筛选文件与文件夹"
             aria-label="筛选文件与文件夹"
           >
-            <Search className="h-3 w-3" />
+            <Search className="h-3.5 w-3.5" />
           </button>
 
           {hasActiveDoc ? (
             <button
               type="button"
               onClick={revealActiveFile}
-              className="rounded p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] hover:text-[var(--color-accent-strong)] dark:hover:bg-[var(--color-surface-subtle)] dark:hover:text-[var(--color-accent)]"
+              className="rounded-[6px] p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-accent-strong)] dark:hover:text-[var(--color-accent)]"
               title="定位当前打开的文件"
               aria-label="定位当前打开的文件"
             >
-              <LocateFixed className="h-3 w-3" />
+              <LocateFixed className="h-3.5 w-3.5" />
             </button>
           ) : null}
 
           <button
             type="button"
             onClick={() => actions.collapseAll(folders.map((f) => f.id))}
-            className="rounded p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] hover:text-[var(--color-text)] dark:hover:bg-[var(--color-surface-subtle)] dark:hover:text-[var(--color-text)]"
+            className="rounded-[6px] p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]"
             title="全部折叠"
             aria-label="全部折叠"
           >
-            <ChevronsDownUp className="h-3 w-3" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onCreateDraftInFolder(focusedFolderId)}
-            className="rounded p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] hover:text-[var(--color-accent-strong)] dark:hover:bg-[var(--color-surface-subtle)] dark:hover:text-[var(--color-accent)]"
-            title={focusedFolderId ? '在当前选中文件夹新建笔记' : '在根目录新建笔记'}
-            aria-label={focusedFolderId ? '在当前选中文件夹新建笔记' : '在根目录新建笔记'}
-          >
-            <FilePlus2 className="h-3 w-3" />
+            <ChevronsDownUp className="h-3.5 w-3.5" />
           </button>
 
           <button
             type="button"
             onClick={() => actions.startCreate(focusedFolderId)}
-            className="rounded p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] hover:text-[var(--color-text)] dark:hover:bg-[var(--color-surface-subtle)] dark:hover:text-[var(--color-text)]"
+            className="rounded-[6px] p-1 text-[var(--color-text-faint)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]"
             title={focusedFolderId ? '在当前选中文件夹新建子文件夹' : '在根目录新建文件夹'}
             aria-label={focusedFolderId ? '在当前选中文件夹新建子文件夹' : '在根目录新建文件夹'}
           >
-            <FolderPlus className="h-3 w-3" />
+            <FolderPlus className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import {
   Crown,
   Download,
   Hash,
+  Layers,
   LayoutPanelTop,
   Moon,
   Plus,
@@ -36,7 +37,27 @@ export function buildBuiltinPaletteActions(ctx: CommandPaletteBuiltinContext): P
     onOpenAccountSettings,
     isPro,
     licenseLabel,
+    workspaces = [],
+    activeWorkspaceId = null,
+    onSwitchWorkspace,
   } = ctx;
+
+  const workspaceSwitchActions: PaletteItem[] = onSwitchWorkspace
+    ? workspaces.map((ws) => {
+        const isCurrent = ws.id === activeWorkspaceId;
+        return {
+          id: `act-ws-${ws.id}`,
+          group: '操作与命令',
+          label: `切换工作区：${ws.name}`,
+          sublabel: isCurrent ? '当前正在使用此工作区' : '切换到此工作区',
+          icon: Layers,
+          onSelect: () => {
+            onClose();
+            if (!isCurrent) void onSwitchWorkspace(ws.id);
+          },
+        };
+      })
+    : [];
 
   return [
     {
@@ -196,5 +217,6 @@ export function buildBuiltinPaletteActions(ctx: CommandPaletteBuiltinContext): P
         }
       },
     },
+    ...workspaceSwitchActions,
   ];
 }

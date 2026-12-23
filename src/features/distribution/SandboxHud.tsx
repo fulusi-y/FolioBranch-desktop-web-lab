@@ -51,11 +51,11 @@ export const SandboxHud: React.FC<SandboxHudProps> = ({ onReturnToSite, onResetD
   return (
     <div
       role="status"
-      className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[color-mix(in_srgb,var(--color-border)_60%,transparent)] bg-[var(--color-surface-muted)] px-3.5 py-1.5 text-2xs text-[var(--color-text-muted)]"
+      className="flex h-8 shrink-0 items-center justify-between gap-2 border-b border-[color-mix(in_srgb,var(--color-border)_50%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-muted)_88%,transparent)] px-3.5 text-2xs text-[var(--color-text-muted)] backdrop-blur-md"
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-info)]" aria-hidden="true" />
-        <span className="font-medium text-[var(--color-text-secondary)]">Web 演示模式</span>
+        <span className="font-medium text-[var(--color-text-secondary)] whitespace-nowrap">Web 演示模式</span>
         <span className="hidden truncate text-[var(--color-text-faint)] sm:inline">
           · 数据仅暂存当前浏览器，真实磁盘工作区请使用桌面版
         </span>

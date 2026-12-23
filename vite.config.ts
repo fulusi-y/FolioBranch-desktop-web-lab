@@ -4,6 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 
+const __dirname = import.meta.dirname;
+
 /**
  * Standalone desktop-web preview: always pretend to be the Tauri shell so the
  * desktop-only layout and pages can be reviewed in a normal browser. There is

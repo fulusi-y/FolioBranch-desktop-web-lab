@@ -29,16 +29,16 @@ export const SaveSplitButton: React.FC<SaveSplitButtonProps> = ({
   } = save;
 
   return (
-    <div className="relative ml-1 flex items-center">
+    <div className="relative ml-0.5 flex items-center">
       <button
         type="button"
         onClick={executeQuickSave}
         title="保存并提交至时间线 (⌘S)"
         className={cn(
-          'inline-flex h-7 items-center gap-1 rounded-l-lg px-2.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors',
+          'inline-flex h-7 items-center gap-1 rounded-l-lg px-2.5 text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-150',
           doc.isDirty
-            ? 'bg-[var(--color-accent)] text-[var(--color-on-accent)] hover:bg-[var(--color-accent-strong)]'
-            : 'border border-r-0 border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] dark:hover:bg-[var(--color-surface-subtle)]'
+            ? 'ui-cta-studio rounded-r-none'
+            : 'border border-r-0 border-[color-mix(in_srgb,var(--color-border)_65%,transparent)] bg-[color-mix(in_srgb,var(--color-surface)_72%,transparent)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]'
         )}
       >
         <Save className="h-3.5 w-3.5" />
@@ -56,10 +56,10 @@ export const SaveSplitButton: React.FC<SaveSplitButtonProps> = ({
         title="选择变更类型并填写提交说明 (⇧⌘S)"
         aria-label="带说明保存"
         className={cn(
-          'inline-flex h-7 w-6 items-center justify-center rounded-r-lg border-l transition-colors shrink-0',
+          'inline-flex h-7 w-6 items-center justify-center rounded-r-lg transition-all duration-150 shrink-0',
           doc.isDirty
-            ? 'border-[color-mix(in_srgb,var(--color-accent-strong)_60%,transparent)] bg-[var(--color-accent)] text-[var(--color-on-accent)]/90 hover:bg-[var(--color-accent-strong)]'
-            : 'border border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] dark:hover:bg-[var(--color-surface-subtle)]'
+            ? 'border-l border-[rgb(255_255_255_/_0.22)] bg-[var(--color-accent)] text-[var(--color-on-accent)]/90 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.22)] hover:bg-[var(--color-accent-strong)]'
+            : 'border border-[color-mix(in_srgb,var(--color-border)_65%,transparent)] bg-[color-mix(in_srgb,var(--color-surface)_72%,transparent)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]'
         )}
       >
         <ChevronDown className="h-3 w-3" />

@@ -59,19 +59,18 @@ export const DocTabItem: React.FC<{
       }}
       title={`${tab.title}（文档 · 双击重命名 · 中键关闭 · 右键更多）`}
       className={cn(
-        'group relative flex h-8 min-w-[108px] max-w-[176px] flex-[0_1_164px] cursor-pointer items-center gap-1.5 rounded-t-lg px-2.5 text-xs transition-colors',
+        'group relative my-auto flex h-8 min-w-[116px] max-w-[216px] flex-[0_1_196px] cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-xs transition-all duration-150',
         active
-          ? 'bg-[var(--color-surface)] text-[var(--color-text)] font-medium shadow-xs ring-1 ring-[var(--color-border)]/80 ring-[var(--color-border-subtle)]'
-          : 'text-[var(--color-text-muted)] hover:bg-[var(--color-border-subtle)]/70 dark:hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-text)]'
+          ? 'bg-[color-mix(in_srgb,var(--color-surface)_95%,transparent)] font-medium text-[var(--color-text)] shadow-xs ring-1 ring-[color-mix(in_srgb,var(--color-border)_70%,transparent)]'
+          : 'text-[var(--color-text-muted)] hover:bg-[color-mix(in_srgb,var(--color-text)_4.5%,transparent)] hover:text-[var(--color-text)]'
       )}
     >
-      {active ? (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 top-0 h-[2px] rounded-full bg-[var(--color-accent)]"
-        />
-      ) : null}
-      <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]" />
+      <FileText
+        className={cn(
+          'h-3.5 w-3.5 shrink-0 transition-colors',
+          active ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]'
+        )}
+      />
       {renaming ? (
         <input
           autoFocus

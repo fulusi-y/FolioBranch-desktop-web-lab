@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { ThemeBackdrop } from '../../components/ui/ThemeBackdrop';
 import { WorkspaceTabStrip } from '../../components/ui/TabStrip';
+import { AccountHubMenu } from '../../features/layout/AccountHubMenu';
 import { ActivityRail } from '../../features/layout/ActivityRail';
 import { FileExplorerPanel } from '../../features/layout/FileExplorerPanel';
 import { WorkspaceSwitcher } from '../../features/layout/WorkspaceSwitcher';
@@ -43,7 +44,7 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
   onOpenQuickCapture,
   onOpenCommandPalette,
   onOpenSettings,
-  onOpenAccountSettings,
+  onOpenWelcome,
   onToggleSidebar,
   onDropNoteToFolder,
   activeWorkspace,
@@ -63,8 +64,10 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
   const showDesktopHeader = !zenMode && isNotesMode && (showDocTabs || sidebarCollapsed);
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
-      {/* Desktop Left Chrome: Always-on 64px ActivityRail + Contextual Full-Height FileExplorerPanel */}
+    <div className="relative flex h-full w-full overflow-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
+      <ThemeBackdrop />
+      <div className="relative z-10 flex h-full w-full overflow-hidden">
+      {/* Desktop Left Chrome: Always-on ActivityRail + Contextual Full-Height FileExplorerPanel */}
       {!zenMode ? (
         <div className="hidden md:flex h-full shrink-0">
           <ActivityRail
@@ -78,16 +81,16 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
             onSelectSpace={onSelectSpace}
             onOpenQuickCapture={onOpenQuickCapture}
             onOpenCommandPalette={onOpenCommandPalette}
-            onOpenSettings={onOpenSettings}
-            onOpenAccountSettings={onOpenAccountSettings}
-            workspaceSwitcher={
-              <WorkspaceSwitcher
+            accountHub={
+              <AccountHubMenu
                 variant="rail"
                 activeWorkspace={activeWorkspace}
                 workspaces={workspaces}
                 onSwitchWorkspace={onSwitchWorkspace}
-                onOpenWorkspaceSettings={onOpenWorkspaceSettings}
-                onOpenWorkspaceCreator={onOpenWorkspaceCreator}
+                onOpenSettings={(sec) =>
+                  onOpenSettings ? onOpenSettings(sec) : onSelectSpace('settings')
+                }
+                onOpenWelcome={onOpenWelcome}
               />
             }
           />
@@ -98,6 +101,16 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
               docTabs={docTabs}
               activeTab={activeTab}
               dirtyMap={dirtyMap}
+              workspaceSwitcher={
+                <WorkspaceSwitcher
+                  variant="sidebar"
+                  activeWorkspace={activeWorkspace}
+                  workspaces={workspaces}
+                  onSwitchWorkspace={onSwitchWorkspace}
+                  onOpenWorkspaceSettings={onOpenWorkspaceSettings}
+                  onOpenWorkspaceCreator={onOpenWorkspaceCreator}
+                />
+              }
               onOpenNote={onOpenNote}
               onActivateDocTab={onActivateDocTab}
               onCloseDocTab={onCloseDocTab}
@@ -124,7 +137,7 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
         {!zenMode ? (
           <header
             className={cn(
-              'relative z-40 flex h-11 shrink-0 items-center gap-1.5 border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)]/70 bg-[var(--color-bg)] px-3 select-none',
+              'ui-frosted-bar relative z-40 flex h-11 shrink-0 items-center gap-1.5 border-b border-[color-mix(in_srgb,var(--color-border)_55%,transparent)] px-3 select-none',
               !showDesktopHeader && 'md:hidden'
             )}
           >
@@ -204,9 +217,9 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
         ) : null}
 
         <div className="relative flex-1 min-h-0 overflow-hidden">
-          <ThemeBackdrop />
           <div className="relative z-10 h-full min-h-0">{children}</div>
         </div>
+      </div>
       </div>
     </div>
   );

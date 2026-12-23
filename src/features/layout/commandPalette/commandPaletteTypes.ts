@@ -1,6 +1,6 @@
 import type React from 'react';
 import type { MainNavView } from '../../../hooks/usePrefs';
-import type { LabelDTO, NoteListItemDTO } from '../../../lib/gitkeep';
+import type { LabelDTO, NoteListItemDTO, WorkspaceDTO } from '../../../lib/gitkeep';
 
 export type PaletteScope = 'all' | 'notes' | 'memos' | 'labels' | 'commands';
 export type PaletteGroup = '最近文档' | '笔记' | '小记' | '标签' | '操作与命令';
@@ -10,6 +10,9 @@ export interface CommandPaletteProps {
   notes: NoteListItemDTO[];
   archivedNotes: NoteListItemDTO[];
   labels: LabelDTO[];
+  workspaces?: WorkspaceDTO[];
+  activeWorkspaceId?: string | null;
+  onSwitchWorkspace?: (workspaceId: string) => Promise<void>;
   onClose: () => void;
   onOpenNote: (noteId: string) => void;
   onOpenMemo: (note: NoteListItemDTO) => void;
@@ -44,6 +47,9 @@ export interface CommandPaletteBuiltinContext {
   onOpenAccountSettings: () => void;
   isPro: boolean;
   licenseLabel: string;
+  workspaces?: WorkspaceDTO[];
+  activeWorkspaceId?: string | null;
+  onSwitchWorkspace?: (workspaceId: string) => Promise<void>;
 }
 
 export interface CommandPaletteItemsContext extends CommandPaletteBuiltinContext {

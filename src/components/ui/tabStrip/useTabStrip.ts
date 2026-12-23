@@ -115,7 +115,7 @@ export function useTabStrip({
   };
 
   const totalClosableCount = openSpaceTabs.length + docTabs.length;
-  const showOverflowTrigger = scrollState.overflowing || totalClosableCount >= 5;
+  const showOverflowTrigger = scrollState.overflowing || totalClosableCount >= 6;
   const activeIsDoc = activeTab.startsWith('doc:');
 
   const normalizedQuery = filterQuery.trim().toLowerCase();

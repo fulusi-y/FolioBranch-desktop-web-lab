@@ -53,10 +53,10 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
   focusSheetTitle,
   save,
 }) => (
-    <div className="flex min-w-0 flex-1 items-center gap-1.5">
+    <div className="flex min-w-0 flex-1 items-center gap-1">
       {/* Folder Location & Move Switcher */}
       {doc.kindProfile.canFolder ? (
-        <div className="relative shrink-0">
+        <div className="relative min-w-0 max-w-[132px] shrink">
           <button
             type="button"
             disabled={readOnly}
@@ -64,7 +64,7 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
               if (!readOnly) setOpenPopover(openPopover === 'folder' ? 'none' : 'folder');
             }}
             title={readOnly ? '示例工作区只读' : '当前所属文件夹（点击可移动归属）'}
-            className="flex h-7 items-center gap-1 rounded-md px-2 text-[var(--color-text-muted)] transition-colors max-w-[168px] enabled:hover:bg-[var(--color-surface-subtle)] dark:enabled:hover:bg-[var(--color-surface-subtle)] enabled:hover:text-[var(--color-text)] disabled:cursor-default"
+            className="flex h-7 w-full min-w-0 items-center gap-1 rounded-lg px-2 text-[var(--color-text-muted)] transition-colors enabled:hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] enabled:hover:text-[var(--color-text)] disabled:cursor-default"
           >
             <Folder className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-faint)]" />
             <span className="truncate">
@@ -86,21 +86,20 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
       ) : null}
 
       {/* Breadcrumb Separator + Inline Editable Document Filename */}
-      <span className="text-[var(--color-border-strong)] select-none shrink-0" aria-hidden="true">/</span>
+      <span className="shrink-0 select-none text-[var(--color-border-strong)]" aria-hidden="true">/</span>
       <button
         type="button"
         onClick={focusSheetTitle}
         title={`${displayTitle} · 点击定位到标题`}
         className={cn(
-          'h-7 min-w-0 max-w-[220px] flex-1 truncate rounded-md px-1.5 text-left text-xs font-medium text-[var(--color-text)] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-border-strong)] sm:max-w-[280px]',
+          'h-7 min-w-[60px] max-w-[200px] flex-1 truncate rounded-lg px-1.5 text-left text-xs font-medium text-[var(--color-text)] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-border-strong)] 2xl:max-w-[260px]',
           readOnly
             ? 'cursor-default'
-            : 'hover:bg-[var(--color-surface-subtle)]/70 dark:hover:bg-[var(--color-surface-subtle)]/70'
+            : 'hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)]'
         )}
       >
         {displayTitle}
       </button>
-
 
       <BranchSwitcher
         doc={doc}
@@ -112,9 +111,10 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
         guardProFeature={guardProFeature}
         save={save}
       />
-      {/* Tags in Slim Workspace Bar (works on both saved notes and fresh drafts) */}
-      <div className="flex items-center gap-1.5 min-w-0 shrink-0">
-        <span className="h-3.5 w-px bg-[var(--color-border)] shrink-0" aria-hidden="true" />
+
+      {/* Tags in Slim Workspace Bar: compact icon+count below 2xl, inline links on 2xl+ */}
+      <div className="flex shrink-0 items-center gap-1.5">
+        <span className="h-3.5 w-px shrink-0 bg-[color-mix(in_srgb,var(--color-border)_60%,transparent)]" aria-hidden="true" />
         {!readOnly ? (
           <LabelPickerPopover
             selectedNames={doc.labelNames}
@@ -122,11 +122,12 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
             onChange={doc.updateLabels}
             placement="bottom-left"
             showText={doc.labelNames.length === 0}
+            count={doc.labelNames.length}
           />
         ) : null}
         {doc.labelNames.length > 0 ? (
-          <div className="hidden md:flex items-center gap-2 min-w-0 overflow-hidden">
-            {doc.labelNames.slice(0, 3).map((name) => (
+          <div className="hidden 2xl:flex max-w-[180px] items-center gap-2 overflow-hidden">
+            {doc.labelNames.slice(0, 2).map((name) => (
               <button
                 key={name}
                 type="button"
@@ -135,7 +136,7 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
                   if (!readOnly) doc.updateLabels(doc.labelNames.filter((n) => n !== name));
                 }}
                 className={cn(
-                  'text-2xs font-medium whitespace-nowrap truncate max-w-[84px]',
+                  'max-w-[78px] truncate whitespace-nowrap text-2xs font-medium transition-opacity',
                   !readOnly && 'hover:opacity-70',
                   readOnly && 'cursor-default',
                   labelColorClass(name)
@@ -145,15 +146,14 @@ export const NoteToolbarLeft: React.FC<NoteToolbarLeftProps> = ({
                 #{name}
               </button>
             ))}
-            {doc.labelNames.length > 3 ? (
-              <span className="text-2xs text-[var(--color-text-faint)] tabular-nums shrink-0">
-                +{doc.labelNames.length - 3}
+            {doc.labelNames.length > 2 ? (
+              <span className="shrink-0 text-2xs text-[var(--color-text-faint)] tabular-nums">
+                +{doc.labelNames.length - 2}
               </span>
             ) : null}
           </div>
         ) : null}
       </div>
-
 
       <NoteSaveStatus
         doc={doc}

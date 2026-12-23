@@ -559,3 +559,170 @@
   align-items: center;
   gap: var(--space-stack);
 }
+
+/* ------------------------------------------- Modern Studio Motion & Depth */
+@keyframes uiAmbientDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2.5%, 0) scale(1.06);
+  }
+}
+
+@keyframes uiAmbientDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3.5%, -2%, 0) scale(1.05);
+  }
+}
+
+@keyframes uiSheetEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ui-ambient-orb-a {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 5%, transparent) 46%,
+    transparent 74%
+  );
+  filter: blur(56px);
+  animation: uiAmbientDriftA 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ui-ambient-orb-b {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-highlight) 14%, transparent) 0%,
+    color-mix(in srgb, var(--color-highlight) 4%, transparent) 48%,
+    transparent 74%
+  );
+  filter: blur(64px);
+  animation: uiAmbientDriftB 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+:where(.dark) .ui-ambient-orb-a {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-accent) 20%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 6%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+:where(.dark) .ui-ambient-orb-b {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-highlight) 16%, transparent) 0%,
+    color-mix(in srgb, var(--color-highlight) 5%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.ui-frosted-panel {
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.14);
+}
+
+.ui-frosted-rail {
+  background: color-mix(in srgb, var(--color-bg) 76%, transparent);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.ui-frosted-bar {
+  background: color-mix(in srgb, var(--color-surface) 66%, transparent);
+  backdrop-filter: blur(16px) saturate(1.12);
+}
+
+.ui-cta-studio {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, white 12%, var(--color-accent)) 0%,
+    var(--color-accent) 100%
+  );
+  color: var(--color-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 8px 18px -10px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    filter 160ms var(--ease-out);
+}
+
+.ui-cta-studio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.2) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 520ms var(--ease-out);
+  pointer-events: none;
+}
+
+.ui-cta-studio:hover {
+  transform: translate3d(0, -1px, 0);
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 12px 24px -10px color-mix(in srgb, var(--color-accent) 62%, transparent);
+}
+
+.ui-cta-studio:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.ui-cta-studio:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+.ui-sheet-elevated {
+  animation: uiSheetEnter 240ms var(--ease-out) both;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
+    0 1px 2px rgb(0 0 0 / 0.03),
+    0 18px 46px -22px rgb(0 0 0 / 0.14);
+}
+
+:where(.dark) .ui-sheet-elevated {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 1px 3px rgb(0 0 0 / 0.26),
+    0 24px 56px -24px rgb(0 0 0 / 0.56);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ambient-orb-a,
+  .ui-ambient-orb-b,
+  .ui-sheet-elevated {
+    animation: none !important;
+  }
+  .ui-cta-studio,
+  .ui-cta-studio::after {
+    transition: none !important;
+  }
+  .ui-cta-studio:hover {
+    transform: none !important;
+  }
+}
+

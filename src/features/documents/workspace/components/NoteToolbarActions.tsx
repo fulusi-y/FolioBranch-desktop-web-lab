@@ -61,7 +61,7 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
     <div className="flex shrink-0 items-center gap-1">
       {/* Writing view switch: document / source / split / preview */}
       <div
-        className="flex shrink-0 items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/60 p-0.5"
+        className="flex shrink-0 items-center gap-0.5 rounded-lg bg-[color-mix(in_srgb,var(--color-text)_4.5%,transparent)] p-0.5 ring-1 ring-[color-mix(in_srgb,var(--color-border)_52%,transparent)]"
         role="group"
         aria-label="切换写作视图"
         title={`当前：${activeEditorDef.label}。切换写作视图`}
@@ -75,10 +75,10 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
               type="button"
               onClick={() => selectWritingMode(mode.id)}
               className={cn(
-                'flex h-6 items-center gap-1 rounded-md px-2 text-2xs font-medium transition-colors',
+                'flex h-6 items-center gap-1 rounded-md px-2 text-2xs font-medium transition-all duration-150 whitespace-nowrap',
                 current
-                  ? 'bg-[var(--color-surface-subtle)] text-[var(--color-text)]'
-                  : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]'
+                  ? 'bg-[var(--color-surface)] text-[var(--color-text)] shadow-2xs ring-1 ring-[color-mix(in_srgb,var(--color-border)_55%,transparent)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
               )}
               title={mode.title}
               aria-label={mode.label}
@@ -91,28 +91,27 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
         })}
       </div>
       {!readOnly ? (
-        <span className="mx-0.5 h-4 w-px bg-[var(--color-border)]" aria-hidden="true" />
+        <span className="mx-0.5 h-3.5 w-px bg-[color-mix(in_srgb,var(--color-border)_55%,transparent)]" aria-hidden="true" />
       ) : null}
 
-
-              {!readOnly ? (
-                <SaveSplitButton
-                  doc={doc}
-                  save={save}
-                  openPopover={openPopover}
-                  setOpenPopover={setOpenPopover}
-                />
-              ) : null}
+      {!readOnly ? (
+        <SaveSplitButton
+          doc={doc}
+          save={save}
+          openPopover={openPopover}
+          setOpenPopover={setOpenPopover}
+        />
+      ) : null}
       {/* Version Timeline Toggle */}
       <button
         type="button"
         disabled={!doc.boundId}
         onClick={() => setRightDrawer((cur) => (cur === 'timeline' ? 'none' : 'timeline'))}
         className={cn(
-          'flex h-7 items-center gap-1 rounded-lg px-2 transition-colors shrink-0 disabled:opacity-40',
+          'flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 transition-colors disabled:opacity-40',
           rightDrawer === 'timeline'
             ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)] font-medium'
-            : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] dark:hover:bg-[var(--color-surface-subtle)]'
+            : 'text-[var(--color-text-muted)] hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]'
         )}
         title="版本历史与 Diff"
         aria-label="版本历史与 Diff"
@@ -126,10 +125,10 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
         type="button"
         onClick={() => setRightDrawer((cur) => (cur === 'outline' ? 'none' : 'outline'))}
         className={cn(
-          'flex h-7 items-center gap-1 rounded-lg px-2 text-2xs font-medium transition-colors shrink-0',
+          'flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-2xs font-medium transition-colors',
           rightDrawer === 'outline'
             ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)]'
-            : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]'
+            : 'text-[var(--color-text-muted)] hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]'
         )}
         aria-label="文档大纲"
         aria-expanded={rightDrawer === 'outline'}
@@ -137,7 +136,7 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
         title="文档大纲"
       >
         <ListTree className="h-3.5 w-3.5" />
-        <span className="hidden md:inline">大纲</span>
+        <span className="hidden lg:inline">大纲</span>
         {outlineLength > 0 ? (
           <span className="text-2xs tabular-nums text-[var(--color-text-muted)]">
             {outlineLength}
@@ -146,24 +145,23 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
       </button>
 
       <span
-        className="mx-0.5 h-4 w-px bg-[var(--color-border)]"
+        className="mx-0.5 h-3.5 w-px bg-[color-mix(in_srgb,var(--color-border)_55%,transparent)]"
         aria-hidden="true"
       />
 
-
-              <NoteAiMenu
-                doc={doc}
-                readOnly={readOnly}
-                aiActions={aiActions}
-                runAIAction={runAIAction}
-                openPopover={openPopover}
-                setOpenPopover={setOpenPopover}
-              />
+      <NoteAiMenu
+        doc={doc}
+        readOnly={readOnly}
+        aiActions={aiActions}
+        runAIAction={runAIAction}
+        openPopover={openPopover}
+        setOpenPopover={setOpenPopover}
+      />
       {/* Info Modal */}
       <button
         type="button"
         onClick={openInfoPopover}
-        className="relative flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] dark:hover:bg-[var(--color-surface-subtle)] shrink-0"
+        className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]"
         title="文档信息 · 纸张边缘色"
         aria-label="文档信息"
       >
@@ -180,16 +178,16 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
         ) : null}
       </button>
 
-              <NoteMoreMenu
-                doc={doc}
-                readOnly={readOnly}
-                openPopover={openPopover}
-                setOpenPopover={setOpenPopover}
-                exportActions={exportActions}
-                save={save}
-              />
+      <NoteMoreMenu
+        doc={doc}
+        readOnly={readOnly}
+        openPopover={openPopover}
+        setOpenPopover={setOpenPopover}
+        exportActions={exportActions}
+        save={save}
+      />
       <span
-        className="mx-1 h-4 w-px bg-[var(--color-border)]"
+        className="mx-0.5 h-3.5 w-px bg-[color-mix(in_srgb,var(--color-border)_55%,transparent)]"
         aria-hidden="true"
       />
       {canPreviewNotes ? (
@@ -206,12 +204,12 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
           className={cn(
             'inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-2xs font-medium transition-colors',
             editorId === 'preview'
-              ? 'bg-[var(--color-surface-subtle)] text-[var(--color-text)] shadow-xs'
-              : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]'
+              ? 'bg-[var(--color-surface)] text-[var(--color-text)] shadow-2xs ring-1 ring-[color-mix(in_srgb,var(--color-border)_55%,transparent)]'
+              : 'text-[var(--color-text-muted)] hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]'
           )}
         >
           <Eye className="h-3.5 w-3.5" />
-          <span className="hidden xl:inline">
+          <span className="hidden 2xl:inline">
             {editorId === 'preview' ? '退出阅读' : '阅读'}
           </span>
         </button>
@@ -219,12 +217,12 @@ export const NoteToolbarActions: React.FC<NoteToolbarActionsProps> = ({
       <button
         type="button"
         onClick={onToggleZenMode}
-        className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-2xs font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)] dark:hover:bg-[var(--color-surface-subtle)]"
+        className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-2xs font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] hover:text-[var(--color-text)]"
         title="专注模式：隐藏界面 chrome (⌘.)"
         aria-label="专注写作模式"
       >
         <Maximize2 className="h-3.5 w-3.5" />
-        <span className="hidden xl:inline">专注</span>
+        <span className="hidden 2xl:inline">专注</span>
       </button>
     </div>
   );

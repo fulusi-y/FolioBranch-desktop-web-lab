@@ -67,20 +67,20 @@ export const ExplorerFolderHeader: React.FC<ExplorerFolderHeaderProps> = ({
         setMenu({ kind: 'folder', node, x: event.clientX, y: event.clientY });
       }}
       className={cn(
-        'group flex cursor-pointer items-center justify-between gap-1 rounded-lg px-1.5 py-1.5 text-xs transition-colors',
+        'group flex cursor-pointer items-center justify-between gap-1 rounded-[8px] px-1.5 py-1.5 text-xs transition-colors',
         isFocused
-          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)] font-medium'
+          ? 'bg-[color-mix(in_srgb,var(--color-text)_5%,transparent)] font-medium text-[var(--color-text)]'
           : isOnActivePath
-            ? 'text-[var(--color-text)] font-medium hover:bg-[var(--color-surface-subtle)]/80 dark:hover:bg-[var(--color-surface-raised)]'
+            ? 'font-medium text-[var(--color-text)] hover:bg-[color-mix(in_srgb,var(--color-text)_4%,transparent)]'
             : isEmptyBranch
-              ? 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)]/60 hover:text-[var(--color-text-secondary)] dark:hover:bg-[var(--color-surface-raised)] dark:hover:text-[var(--color-text-secondary)]'
+              ? 'text-[var(--color-text-muted)] hover:bg-[color-mix(in_srgb,var(--color-text)_4%,transparent)] hover:text-[var(--color-text-secondary)]'
               : isTopLevel
-                ? 'text-[var(--color-text-muted)] font-medium hover:bg-[var(--color-surface-subtle)]/80 dark:hover:bg-[var(--color-surface-raised)]'
-                : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]/80 dark:hover:bg-[var(--color-surface-raised)]',
+                ? 'font-medium text-[var(--color-text-secondary)] hover:bg-[color-mix(in_srgb,var(--color-text)_4%,transparent)]'
+                : 'text-[var(--color-text-secondary)] hover:bg-[color-mix(in_srgb,var(--color-text)_4%,transparent)]',
         isDragOver && 'ring-1 ring-[var(--color-accent)] bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)]'
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-1">
+      <div className="flex min-w-0 flex-1 items-center gap-1.5">
         <span
           className={cn(
             'flex h-4 w-4 shrink-0 items-center justify-center rounded text-[var(--color-text-faint)]',
@@ -91,7 +91,7 @@ export const ExplorerFolderHeader: React.FC<ExplorerFolderHeaderProps> = ({
             className={cn(
               'h-3 w-3 transition-transform duration-150',
               isExpanded && hasExpandableContent && 'rotate-90',
-              isOnActivePath && 'text-[var(--color-accent)]'
+              isOnActivePath && 'text-[var(--color-text-muted)]'
             )}
           />
         </span>
@@ -102,8 +102,8 @@ export const ExplorerFolderHeader: React.FC<ExplorerFolderHeaderProps> = ({
               isOnActivePath
                 ? 'text-[var(--color-accent)]'
                 : isEmptyBranch
-                  ? 'text-[var(--color-text-muted)]'
-                  : 'text-[color-mix(in_srgb,var(--color-highlight-strong)_75%,transparent)] dark:text-[color-mix(in_srgb,var(--color-highlight)_75%,transparent)]'
+                  ? 'text-[var(--color-text-faint)]'
+                  : 'text-[var(--color-text-muted)]'
             )}
           />
         ) : (
@@ -113,8 +113,8 @@ export const ExplorerFolderHeader: React.FC<ExplorerFolderHeaderProps> = ({
               isOnActivePath
                 ? 'text-[var(--color-accent)]'
                 : isEmptyBranch
-                  ? 'text-[var(--color-text-muted)]'
-                  : 'text-[color-mix(in_srgb,var(--color-highlight-strong)_70%,transparent)] dark:text-[color-mix(in_srgb,var(--color-highlight)_70%,transparent)]'
+                  ? 'text-[var(--color-text-faint)]'
+                  : 'text-[var(--color-text-muted)]'
             )}
           />
         )}
@@ -140,12 +140,7 @@ export const ExplorerFolderHeader: React.FC<ExplorerFolderHeaderProps> = ({
       <div className="flex shrink-0 items-center gap-0.5">
         {recursiveCount > 0 ? (
           <span
-            className={cn(
-              'px-1 text-2xs tabular-nums group-hover:hidden',
-              isOnActivePath
-                ? 'text-[color-mix(in_srgb,var(--color-accent-strong)_80%,transparent)] dark:text-[color-mix(in_srgb,var(--color-accent)_80%,transparent)] font-medium'
-                : 'text-[var(--color-text-muted)]'
-            )}
+            className="px-1 text-[11px] text-[var(--color-text-faint)] opacity-70 tabular-nums group-hover:hidden"
           >
             {recursiveCount}
           </span>

@@ -1,9 +1,10 @@
 import React from 'react';
 import {
   ChevronDown,
-  FolderGit2,
+  Layers,
   Lock,
 } from 'lucide-react';
+import { useRailLabelsPref } from '../../hooks/usePrefs';
 import { cn } from '../../lib/utils';
 import {
   useWorkspaceSwitcher,
@@ -20,6 +21,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = (props) => {
     workspaces,
     className,
   } = props;
+  const [showRailLabels] = useRailLabelsPref();
   const switcher = useWorkspaceSwitcher(props);
   const {
     open,
@@ -47,7 +49,14 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = (props) => {
   const glyph = activeIsSample ? (
     <Lock className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-faint)]" />
   ) : (
-    <FolderGit2 className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" />
+    <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" />
+  );
+
+  const railGlyphSize = showRailLabels ? 'h-[17px] w-[17px]' : 'h-[18px] w-[18px]';
+  const railGlyph = activeIsSample ? (
+    <Lock className={cn(railGlyphSize, 'shrink-0')} />
+  ) : (
+    <Layers className={cn(railGlyphSize, 'shrink-0')} />
   );
 
   const menu = (
@@ -73,22 +82,22 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = (props) => {
           ref={triggerRef}
           type="button"
           {...triggerAria}
-          title={`${activeName} · 切换工作区`}
+          title={`当前：${activeName} · 切换工作区`}
           onClick={() => setOpen((value) => !value)}
           className={cn(
-            'group relative flex h-10 w-full items-center justify-center rounded-xl transition-colors',
+            'group relative flex w-full flex-col items-center justify-center rounded-xl transition-colors',
+            showRailLabels ? 'gap-1 py-1.5' : 'h-9',
             open
               ? 'bg-[var(--color-surface)] text-[var(--color-text)] shadow-2xs ring-1 ring-[var(--color-border-strong)]'
-              : 'hover:bg-[var(--color-surface-subtle)]/75 dark:hover:bg-[var(--color-surface-subtle)]'
+              : 'text-[var(--color-text-faint)] hover:bg-[var(--color-surface)]/70 dark:hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]'
           )}
         >
-          <span
-            className={cn(
-              'flex h-7 w-7 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--color-accent)_20%,transparent)] bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)]'
-            )}
-          >
-            {glyph}
-          </span>
+          {railGlyph}
+          {showRailLabels ? (
+            <span className="text-2xs font-medium leading-none whitespace-nowrap">
+              工作区
+            </span>
+          ) : null}
           <span
             role="tooltip"
             className={cn(
@@ -96,7 +105,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = (props) => {
               open && 'hidden'
             )}
           >
-            {activeName} · 切换工作区
+            当前：{activeName} · 切换工作区
           </span>
         </button>
         {menu}

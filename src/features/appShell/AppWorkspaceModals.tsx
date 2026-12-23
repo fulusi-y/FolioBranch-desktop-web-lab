@@ -34,6 +34,9 @@ export const AppWorkspaceModals: React.FC<AppWorkspaceModalsProps> = ({ shell })
         notes={ws.allNotes}
         archivedNotes={ws.archivedNotes}
         labels={ws.labels}
+        workspaces={ws.workspaces}
+        activeWorkspaceId={ws.activeWorkspace?.id ?? null}
+        onSwitchWorkspace={ws.switchWorkspace}
         onClose={() => ws.setCommandOpen(false)}
         onOpenNote={(id) => ws.openNoteTab(id)}
         onOpenMemo={(memo) => ws.setActiveMemoId(memo.id)}

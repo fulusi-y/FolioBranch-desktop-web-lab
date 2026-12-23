@@ -77,10 +77,10 @@ export const ExplorerFolderNode: React.FC<ExplorerFolderNodeProps> = ({ node, ex
         <div
           role="group"
           className={cn(
-            'ml-[13px] mt-0.5 space-y-0.5 border-l pl-1.5 transition-colors',
+            'ml-[11px] mt-0.5 space-y-0.5 border-l pl-2 transition-colors',
             isOnActivePath
-              ? 'border-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:border-[color-mix(in_srgb,var(--color-accent)_35%,transparent)]'
-              : 'border-[var(--color-border-subtle)]'
+              ? 'border-[color-mix(in_srgb,var(--color-border-strong)_75%,transparent)]'
+              : 'border-[color-mix(in_srgb,var(--color-border)_52%,transparent)]'
           )}
         >
           {node.children.map((child) => (

@@ -16,8 +16,8 @@ export const NoteSaveStatus: React.FC<NoteSaveStatusProps> = ({
   setOpenPopover,
   executeDiscard,
 }) => (
-    <div className="hidden xl:flex items-center gap-1.5 text-2xs text-[var(--color-text-faint)] whitespace-nowrap shrink-0">
-      <span className="h-3.5 w-px bg-[var(--color-border)] mx-0.5" aria-hidden="true" />
+    <div className="hidden 2xl:flex items-center gap-1.5 text-2xs text-[var(--color-text-faint)] whitespace-nowrap shrink-0">
+      <span className="mx-0.5 h-3.5 w-px bg-[color-mix(in_srgb,var(--color-border)_60%,transparent)]" aria-hidden="true" />
       {doc.saveState === 'error' ? (
         <>
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-danger)]" />

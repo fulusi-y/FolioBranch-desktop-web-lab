@@ -3,6 +3,7 @@ import {
   CalendarDotIcon as PhCalendarDot,
   ClockCounterClockwiseIcon as PhClockCounterClockwise,
   CompassIcon as PhCompass,
+  CrownIcon as PhCrown,
   FileTextIcon as PhFileText,
   HashIcon as PhHash,
   LightningIcon as PhLightning,
@@ -12,6 +13,7 @@ import {
   SlidersHorizontalIcon as PhSlidersHorizontal,
   SunIcon as PhSun,
   TrashIcon as PhTrash,
+  UserIcon as PhUser,
 } from '@phosphor-icons/react';
 import {
   RiCalendarEventFill,
@@ -26,12 +28,15 @@ import {
   RiSettings4Fill,
   RiStickyNoteFill,
   RiSunFill,
+  RiUser3Fill,
+  RiVipCrownFill,
 } from '@remixicon/react';
 import {
   Calendar as IrCalendar,
   ClockRotateRight as IrClockRotateRight,
   Compass as IrCompass,
   ControlSlider as IrControlSlider,
+  Crown as IrCrown,
   Flash as IrFlash,
   HalfMoon as IrHalfMoon,
   Hashtag as IrHashtag,
@@ -40,11 +45,13 @@ import {
   Search as IrSearch,
   SunLight as IrSunLight,
   Trash as IrTrash,
+  User as IrUser,
 } from 'iconoir-react';
 import {
   Calendar1,
   Clock,
   Compass,
+  Crown,
   FileText,
   Hash,
   Moon,
@@ -53,6 +60,7 @@ import {
   StickyNote,
   Sun,
   Trash2,
+  User,
   Zap,
 } from 'lucide-react';
 import { useIconPackPref } from '../hooks/usePrefs';
@@ -66,6 +74,8 @@ export type AppIconName =
   | 'memo'
   | 'labels'
   | 'timeline'
+  | 'account'
+  | 'accountPro'
   | 'trash'
   | 'settings'
   | 'guide'
@@ -96,6 +106,8 @@ const PHOSPHOR_DUOTONE_ICONS: Record<AppIconName, AppIconComponent> = {
   memo: wrapPhosphor(PhNote),
   labels: wrapPhosphor(PhHash),
   timeline: wrapPhosphor(PhClockCounterClockwise),
+  account: wrapPhosphor(PhUser),
+  accountPro: wrapPhosphor(PhCrown),
   trash: wrapPhosphor(PhTrash),
   settings: wrapPhosphor(PhSlidersHorizontal),
   guide: wrapPhosphor(PhCompass),
@@ -117,6 +129,8 @@ const LUCIDE_EDITORIAL_ICONS: Record<AppIconName, AppIconComponent> = {
   memo: wrapLucide(StickyNote),
   labels: wrapLucide(Hash),
   timeline: wrapLucide(Clock),
+  account: wrapLucide(User),
+  accountPro: wrapLucide(Crown),
   trash: wrapLucide(Trash2),
   settings: wrapLucide(SlidersHorizontal),
   guide: wrapLucide(Compass),
@@ -138,6 +152,8 @@ const ICONOIR_STUDIO_ICONS: Record<AppIconName, AppIconComponent> = {
   memo: wrapIconoir(IrPost),
   labels: wrapIconoir(IrHashtag),
   timeline: wrapIconoir(IrClockRotateRight),
+  account: wrapIconoir(IrUser),
+  accountPro: wrapIconoir(IrCrown),
   trash: wrapIconoir(IrTrash),
   settings: wrapIconoir(IrControlSlider),
   guide: wrapIconoir(IrCompass),
@@ -159,6 +175,8 @@ const REMIX_SOLID_ICONS: Record<AppIconName, AppIconComponent> = {
   memo: wrapRemix(RiStickyNoteFill),
   labels: wrapRemix(RiPriceTag3Fill),
   timeline: wrapRemix(RiHistoryFill),
+  account: wrapRemix(RiUser3Fill),
+  accountPro: wrapRemix(RiVipCrownFill),
   trash: wrapRemix(RiDeleteBin6Fill),
   settings: wrapRemix(RiSettings4Fill),
   guide: wrapRemix(RiCompass3Fill),
