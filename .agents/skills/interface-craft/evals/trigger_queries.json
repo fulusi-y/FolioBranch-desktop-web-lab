@@ -25,6 +25,11 @@
     "rationale": "Post-implementation UI verification request."
   },
   {
+    "query": "顶部标签栏挤成一团，工作区和设置到处重复出现，目录侧栏也不能拖拽缩放和过窄自动折叠，帮我按现代工作台 UX 优化。",
+    "should_trigger": true,
+    "rationale": "Spatial shell restructuring, avatar hub consolidation, three-zone top bar, and drag-resize auto-collapse task."
+  },
+  {
     "query": "把后端接口的错误码从 500 改成 422，并补充集成测试。",
     "should_trigger": false,
     "rationale": "Backend API change unrelated to UI design, audit, or verification."
