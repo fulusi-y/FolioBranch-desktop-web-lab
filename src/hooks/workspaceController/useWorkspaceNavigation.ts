@@ -1,7 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import {
-  EVT_OPEN_SETTINGS,
   EVT_OPEN_SPACE,
   type ClosableSpaceView,
   type MainNavView,
@@ -22,7 +21,7 @@ interface UseWorkspaceNavigationOptions {
 export function useWorkspaceNavigation({
   setLayout,
   setZenMode,
-  setSettingsSection,
+  setSettingsSection: _setSettingsSection,
   setNotesLabelPreset,
   setMemoLabelPreset,
   lastDocTabKeyRef,
@@ -90,16 +89,6 @@ export function useWorkspaceNavigation({
       return { ...prev, openSpaceTabs: nextSpaces, activeTab: nextActive };
     });
   }, []);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const sec = (e as CustomEvent<{ section?: SettingsSection }>).detail?.section ?? 'general';
-      setSettingsSection(sec);
-      selectSpace('settings');
-    };
-    window.addEventListener(EVT_OPEN_SETTINGS, handler);
-    return () => window.removeEventListener(EVT_OPEN_SETTINGS, handler);
-  }, [selectSpace]);
 
   useEffect(() => {
     const handler = (event: Event) => {

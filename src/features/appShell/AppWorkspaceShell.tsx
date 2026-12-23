@@ -11,6 +11,7 @@ export const AppWorkspaceShell: React.FC<AppWorkspaceShellProps> = ({ shell }) =
   const {
     ws,
     ShellComponent,
+    openSettingsDialog,
     openAccountSettings,
     openWorkspaceSettings,
     openWorkspaceCreator,
@@ -51,6 +52,7 @@ export const AppWorkspaceShell: React.FC<AppWorkspaceShellProps> = ({ shell }) =
         onCreateDraftInFolder={ws.createDraftNoteTab}
         onOpenQuickCapture={ws.openQuickCapture}
         onOpenCommandPalette={() => ws.setCommandOpen(true)}
+        onOpenSettings={() => openSettingsDialog()}
         onOpenAccountSettings={openAccountSettings}
         onToggleSidebar={(collapsed) => ws.setLayout((prev) => ({ ...prev, sidebarCollapsed: collapsed }))}
         onDropNoteToFolder={ws.handleDropNoteToFolder}

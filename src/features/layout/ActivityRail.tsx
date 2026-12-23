@@ -18,6 +18,7 @@ export const ActivityRail: React.FC<ActivityRailProps> = ({
   onSelectSpace,
   onOpenQuickCapture,
   onOpenCommandPalette,
+  onOpenSettings,
   onOpenAccountSettings,
   workspaceSwitcher,
 }) => {
@@ -50,6 +51,7 @@ export const ActivityRail: React.FC<ActivityRailProps> = ({
         activeTab={activeTab}
         trashCount={trashCount}
         onSelectSpace={onSelectSpace}
+        onOpenSettings={onOpenSettings}
         onOpenAccountSettings={onOpenAccountSettings}
       />
     </aside>

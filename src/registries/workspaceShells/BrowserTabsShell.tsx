@@ -34,6 +34,7 @@ export const BrowserTabsShell: React.FC<WorkspaceShellProps> = ({
   onCreateDraftNote,
   onOpenQuickCapture,
   onOpenCommandPalette,
+  onOpenSettings,
   onOpenAccountSettings,
   activeWorkspace,
   workspaces,
@@ -161,7 +162,7 @@ export const BrowserTabsShell: React.FC<WorkspaceShellProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onSelectSpace('settings')}
+              onClick={() => (onOpenSettings ? onOpenSettings() : onSelectSpace('settings'))}
               className={cn(
                 'flex h-8 w-8 items-center justify-center rounded-lg transition-colors',
                 activeTab === 'settings'
@@ -169,7 +170,7 @@ export const BrowserTabsShell: React.FC<WorkspaceShellProps> = ({
                   : 'text-[var(--color-text-muted)] hover:bg-[var(--color-border-subtle)]/80 dark:hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]'
               )}
               aria-label="偏好设置"
-              title="偏好设置"
+              title="偏好设置 (⌘ ,)"
             >
               <AppIcon name="settings" className="h-3.5 w-3.5" />
             </button>

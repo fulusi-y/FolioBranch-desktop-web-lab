@@ -7,6 +7,7 @@ import { Toaster } from 'sonner';
 import { AppearanceProvider } from './appearance';
 import { AccountProDialog } from './features/account/AccountProDialog';
 import { AppWorkspaceShell } from './features/appShell/AppWorkspaceShell';
+import { SettingsDialog } from './features/appShell/SettingsDialog';
 import { useAppShell } from './features/appShell/useAppShell';
 import { DesktopDownloadDialog } from './features/distribution/DesktopDownloadDialog';
 import { SandboxHud } from './features/distribution/SandboxHud';
@@ -17,11 +18,19 @@ import { WelcomePage } from './pages/WelcomePage';
 
 export default function App() {
   const shell = useAppShell();
-  const { isDark, ws, desktopShell, editableWorkspace, switchToEditableWorkspace, openWorkspaceSettings, openAccountSettings } = shell;
+  const {
+    isDark,
+    ws,
+    desktopShell,
+    editableWorkspace,
+    switchToEditableWorkspace,
+    openSettingsDialog,
+    openWorkspaceSettings,
+    openAccountSettings,
+  } = shell;
   const openExtensionsSettings = () => {
     ws.closeWelcome();
-    ws.setSettingsSection('extensions');
-    ws.selectSpace('settings');
+    openSettingsDialog('extensions');
   };
 
   return (
@@ -76,6 +85,7 @@ export default function App() {
             </div>
           )}
 
+          <SettingsDialog shell={shell} />
           <AccountProDialog onOpenAccountSettings={openAccountSettings} />
           <DesktopDownloadDialog onEnterDemoWorkspace={ws.closeWelcome} />
         </div>

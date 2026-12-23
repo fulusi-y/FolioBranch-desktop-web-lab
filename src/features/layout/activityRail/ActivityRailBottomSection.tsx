@@ -11,6 +11,7 @@ interface ActivityRailBottomSectionProps {
   activeTab: string;
   trashCount: number;
   onSelectSpace: (view: MainNavView) => void;
+  onOpenSettings?: () => void;
   onOpenAccountSettings: () => void;
 }
 
@@ -19,6 +20,7 @@ export const ActivityRailBottomSection: React.FC<ActivityRailBottomSectionProps>
   activeTab,
   trashCount,
   onSelectSpace,
+  onOpenSettings,
   onOpenAccountSettings,
 }) => {
   const {
@@ -91,9 +93,9 @@ export const ActivityRailBottomSection: React.FC<ActivityRailBottomSectionProps>
 
       <button
         type="button"
-        onClick={() => onSelectSpace('settings')}
+        onClick={() => (onOpenSettings ? onOpenSettings() : onSelectSpace('settings'))}
         aria-label="系统设置"
-        title="系统设置"
+        title="系统设置 (⌘ ,)"
         className={cn(
           'group relative flex w-full flex-col items-center justify-center rounded-xl transition-colors',
           showLabels ? 'gap-1 py-1.5' : 'h-9',
@@ -107,7 +109,7 @@ export const ActivityRailBottomSection: React.FC<ActivityRailBottomSectionProps>
           className={cn(iconSize, activeTab === 'settings' ? 'text-[var(--color-accent)]' : '')}
         />
         {showLabels ? <span className="text-2xs font-medium leading-none whitespace-nowrap">设置</span> : null}
-        <ActivityRailTooltip text="偏好与图标设置" hidden={showHoverTip} />
+        <ActivityRailTooltip text="偏好设置 (⌘ ,)" hidden={showHoverTip} />
       </button>
 
       <button

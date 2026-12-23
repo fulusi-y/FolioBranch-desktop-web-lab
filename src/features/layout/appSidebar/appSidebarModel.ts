@@ -22,6 +22,7 @@ export interface AppSidebarProps {
   onCreateDraftNote: () => void;
   onCreateDraftInFolder: (folderId: string | null) => void;
   onOpenCommandPalette: () => void;
+  onOpenSettings?: () => void;
   onCollapse: () => void;
   onDropNoteToFolder: (noteId: string, folderId: string | null) => void;
   workspaceSwitcher: ReactNode;

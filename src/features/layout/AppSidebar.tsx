@@ -27,6 +27,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   onCreateDraftNote,
   onCreateDraftInFolder,
   onOpenCommandPalette,
+  onOpenSettings,
   onCollapse,
   onDropNoteToFolder,
   workspaceSwitcher,
@@ -68,6 +69,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         sidebar={sidebar}
         activeTab={activeTab}
         onSelectView={onSelectView}
+        onOpenSettings={onOpenSettings}
         onCollapse={onCollapse}
       />
     </aside>

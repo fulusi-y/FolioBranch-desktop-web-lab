@@ -42,6 +42,7 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
   onCreateDraftInFolder,
   onOpenQuickCapture,
   onOpenCommandPalette,
+  onOpenSettings,
   onOpenAccountSettings,
   onToggleSidebar,
   onDropNoteToFolder,
@@ -77,6 +78,7 @@ export const EditorialSidebarShell: React.FC<WorkspaceShellProps> = (props) => {
             onSelectSpace={onSelectSpace}
             onOpenQuickCapture={onOpenQuickCapture}
             onOpenCommandPalette={onOpenCommandPalette}
+            onOpenSettings={onOpenSettings}
             onOpenAccountSettings={onOpenAccountSettings}
             workspaceSwitcher={
               <WorkspaceSwitcher

@@ -8,6 +8,7 @@ interface AppSidebarFooterProps {
   sidebar: AppSidebarState;
   activeTab: string;
   onSelectView: (view: MainNavView) => void;
+  onOpenSettings?: () => void;
   onCollapse: () => void;
 }
 
@@ -15,6 +16,7 @@ export const AppSidebarFooter: React.FC<AppSidebarFooterProps> = ({
   sidebar,
   activeTab,
   onSelectView,
+  onOpenSettings,
   onCollapse,
 }) => {
   const { isDark, toggleQuick, entitlements, openUpgradeModal } = sidebar;
@@ -24,7 +26,8 @@ export const AppSidebarFooter: React.FC<AppSidebarFooterProps> = ({
       <div className="flex items-center gap-1">
         <button
           type="button"
-          onClick={() => onSelectView('settings')}
+          onClick={() => (onOpenSettings ? onOpenSettings() : onSelectView('settings'))}
+          title="偏好设置 (⌘ ,)"
           className={cn(
             'flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs transition-colors',
             activeTab === 'settings'

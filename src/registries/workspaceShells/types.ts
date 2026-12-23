@@ -52,6 +52,7 @@ export interface WorkspaceShellProps {
   onCreateDraftInFolder: (folderId: string | null) => void;
   onOpenQuickCapture: () => void;
   onOpenCommandPalette: () => void;
+  onOpenSettings?: () => void;
   onOpenAccountSettings: () => void;
   onToggleSidebar: (collapsed: boolean) => void;
   onDropNoteToFolder: (noteId: string, folderId: string | null) => void;

@@ -13,6 +13,7 @@ export interface ActivityRailProps {
   onSelectSpace: (view: MainNavView) => void;
   onOpenQuickCapture: () => void;
   onOpenCommandPalette: () => void;
+  onOpenSettings?: () => void;
   onOpenAccountSettings: () => void;
   workspaceSwitcher: ReactNode;
 }

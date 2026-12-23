@@ -98,10 +98,10 @@ export function buildBuiltinPaletteActions(ctx: CommandPaletteBuiltinContext): P
       id: 'act-settings',
       group: '操作与命令',
       label: '打开偏好设置',
-      sublabel: '切换 Markdown 主题、编辑器形态与捕捉面',
+      sublabel: '切换外观、界面布局与 Markdown 主题 · ⌘ ,',
       icon: Settings,
       onSelect: () => {
-        onSwitchSpace('settings');
+        dispatchOpenSettings('general');
         onClose();
       },
     },

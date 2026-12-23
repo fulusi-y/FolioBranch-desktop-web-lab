@@ -35,6 +35,7 @@ export const EditorialMobileDrawer: React.FC<EditorialMobileDrawerProps> = ({
     onCreateDraftNote,
     onCreateDraftInFolder,
     onOpenCommandPalette,
+    onOpenSettings,
     onDropNoteToFolder,
     activeWorkspace,
     workspaces,
@@ -91,6 +92,14 @@ export const EditorialMobileDrawer: React.FC<EditorialMobileDrawerProps> = ({
               onClose();
               onOpenCommandPalette();
             }}
+            onOpenSettings={
+              onOpenSettings
+                ? () => {
+                    onClose();
+                    onOpenSettings();
+                  }
+                : undefined
+            }
             onCollapse={() => onClose()}
             onDropNoteToFolder={onDropNoteToFolder}
             workspaceSwitcher={
